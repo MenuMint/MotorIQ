@@ -80,6 +80,7 @@ body.business-portal .site-header .main-nav a.active{position:relative!important
 </div>
 <div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password">Forgot your password?</button></div><p id="owner-auth-feedback" class="owner-status" role="status" aria-live="polite"></p>
 </form>
+<p id="owner-auth-feedback" class="owner-status" role="status" aria-live="polite"></p>
 </section>
 <section class="owner-card" id="owner-dashboard" hidden>
 <div style="display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap"><div><h2>Business dashboard</h2><p class="owner-muted" id="owner-email"></p></div><button class="owner-switch" id="owner-signout" type="button">Sign out</button></div>
@@ -165,6 +166,28 @@ window.motorIQResetPassword = async function(event) {
 };
 document.getElementById("owner-forgot-password")?.addEventListener("click", window.motorIQResetPassword);
 </script>
-<script type="module" src="owner-dashboard.js?v=7"></script>
+
+document.getElementById("owner-auth-form")?.addEventListener("submit", async function(event) {
+  if (window.motorIQAuthReady) return;
+  event.preventDefault();
+  const feedback = document.getElementById("owner-auth-feedback");
+  const email = document.getElementById("owner-auth-email")?.value.trim();
+  const password = document.getElementById("owner-auth-password")?.value;
+  const button = this.querySelector('button[type="submit"]');
+  if (!email || !password) { feedback.textContent = "Enter your email and password to create your account."; feedback.className = "owner-status error"; return; }
+  if (password.length < 8) { feedback.textContent = "Your password must be at least 8 characters."; feedback.className = "owner-status error"; return; }
+  const config = window.MOTORIQ_SUPABASE;
+  if (!config) { feedback.textContent = "Account service configuration did not load. Refresh and try again."; feedback.className = "owner-status error"; return; }
+  button.disabled = true; feedback.textContent = "Creating your account…"; feedback.className = "owner-status";
+  try {
+    const response = await fetch(config.url + "/auth/v1/signup", {method:"POST",headers:{"Content-Type":"application/json","apikey":config.publishableKey},body:JSON.stringify({email,password})});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.msg || data.message || data.error_description || "Sign-up failed (HTTP " + response.status + ").");
+    feedback.textContent = data.session ? "Account created. You can now sign in." : "Account created. Check your email for a confirmation link before signing in.";
+    feedback.className = "owner-status success";
+  } catch (error) { feedback.textContent = error.message || "Could not create account. Please try again."; feedback.className = "owner-status error"; }
+  finally { button.disabled = false; }
+});
+\n<script type="module" src="owner-dashboard.js?v=8"></script>
 </body>
 </html>
