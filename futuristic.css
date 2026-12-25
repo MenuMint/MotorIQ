@@ -179,3 +179,30 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .business-honeypot{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;opacity:0!important}
 .business-submit-form .demo-note{max-width:720px;line-height:1.6}
 @media(max-width:650px){.business-join{padding:21px 16px}.business-form-grid{grid-template-columns:1fr}.business-submit-form .button{width:100%}}
+
+
+/* MOTORIQ approved nationwide business directory */
+.business-directory{margin:0 0 42px;padding:28px;border:1px solid rgba(32,170,255,.28);border-radius:18px;background:linear-gradient(145deg,rgba(13,37,62,.82),rgba(6,17,30,.94))}
+.business-directory h3{margin:12px 0;color:#f4fbff;font:700 clamp(22px,3vw,30px) "Manrope",sans-serif}
+.directory-intro{max-width:680px;color:#a9bfd4;font-size:12px;line-height:1.75}
+.directory-filters{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:12px;margin:20px 0 12px}
+.directory-filters label{display:flex;flex-direction:column;gap:7px;color:#cce8fb;font-size:10px;font-weight:600}
+.directory-filters input,.directory-filters select{width:100%;min-width:0;padding:12px 13px;border:1px solid #268ed055;border-radius:8px;background:#071321;color:#f4fbff;font:12px "DM Sans",sans-serif;outline:none}
+.directory-filters input::placeholder{color:#7f9ab3}
+.directory-filters input:focus,.directory-filters select:focus{border-color:#35c5ff;box-shadow:0 0 0 2px #35c5ff22}
+.directory-filters select{color-scheme:dark}
+.directory-count{margin:14px 0;color:#55caff;font-size:10px;font-weight:700;letter-spacing:.3px}
+.directory-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.directory-card{min-width:0;padding:17px;border:1px solid #268ed044;border-radius:12px;background:linear-gradient(145deg,#10243a,#091523)}
+.directory-card h4{margin:7px 0;color:#f4fbff;font:700 16px "Manrope",sans-serif;overflow-wrap:anywhere}
+.directory-card p{margin:7px 0;color:#a9bfd4;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.directory-card .directory-category{color:#55caff;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.directory-card .directory-location{color:#d8edff;font-size:10px}
+.directory-card-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.directory-card-links a{color:#55caff;font-size:10px;font-weight:700;text-decoration:none}
+.directory-card-links a:hover{text-decoration:underline}
+.directory-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:28px;border:1px dashed #268ed077;border-radius:12px;background:#091827;color:#f4fbff}
+.directory-empty strong{font:700 15px "Manrope",sans-serif}
+.directory-empty span{color:#9eb8ce;font-size:11px;line-height:1.6}
+.directory-footnote{margin:16px 0 0;color:#819bb4;font-size:9px;line-height:1.6}
+@media(max-width:650px){.business-directory{padding:21px 16px}.directory-filters{grid-template-columns:1fr}.directory-results{grid-template-columns:1fr}}
