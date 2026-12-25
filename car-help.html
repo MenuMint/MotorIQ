@@ -147,6 +147,24 @@
             <span class="issue-desc">Keep things running smoothly.</span>
             <span class="issue-arrow" aria-hidden="true">↗</span>
           </button>
+        <div class="recall-checker" id="recall-checker">
+          <div class="recall-checker-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> VEHICLE SAFETY CHECK</div>
+            <h3>Check your vehicle for <em>recalls.</em></h3>
+            <p>Enter your 17-character VIN to identify your vehicle and look up recalls reported for its year, make, and model.</p>
+            <form id="recall-form" class="recall-form" novalidate>
+              <label for="recall-vin">Vehicle identification number (VIN)</label>
+              <div class="recall-input-row">
+                <input id="recall-vin" name="vin" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="17" placeholder="Enter your 17-character VIN" aria-describedby="recall-vin-help" required>
+                <button class="button button-lime" type="submit" id="recall-submit">Check recalls <span aria-hidden="true">→</span></button>
+              </div>
+              <p class="recall-form-note" id="recall-vin-help">Your VIN is sent to NHTSA to decode the vehicle. MOTORIQ does not save it.</p>
+            </form>
+          </div>
+          <div class="recall-results" id="recall-results" role="status" aria-live="polite">
+            <div class="recall-results-placeholder"><span class="recall-shield" aria-hidden="true">✓</span><strong>Know before you drive.</strong><span>Your lookup results will appear here.</span></div>
+          </div>
+          <p class="recall-disclaimer">Important: this tool shows recalls associated with the decoded year, make, and model. It cannot confirm whether a recall is still unrepaired on your specific vehicle. Always complete the VIN-specific check with <a href="https://www.nhtsa.gov/recalls" target="_blank" rel="noopener noreferrer">NHTSA’s official recall lookup</a> and contact an authorized dealer. Recall data may be delayed or incomplete.</p>
         </div>
       </section>
 
@@ -370,6 +388,7 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="nationwide-search.js?v=6"></script>
+    <script src="recall-checker.js?v=1"></script>
     <script src="business-directory.js?v=1"></script>
 
   </body>
