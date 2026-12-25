@@ -78,7 +78,7 @@ body.business-portal .site-header .main-nav a.active{position:relative!important
 <label class="owner-span">Email address<input class="owner-auth-input" id="owner-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
 <label class="owner-span">Password<input class="owner-auth-input" id="owner-auth-password" type="password" autocomplete="new-password" minlength="8" required></label>
 </div>
-<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password" onclick="window.motorIQResetPassword(event)">Forgot your password?</button></div>
+<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password">Forgot your password?</button></div><p id="owner-auth-feedback" class="owner-status" role="status" aria-live="polite"></p>
 </form>
 </section>
 <section class="owner-card" id="owner-dashboard" hidden>
@@ -120,12 +120,12 @@ window.motorIQResetPassword = async function(event) {
   if (event) event.preventDefault();
   const button = document.getElementById("owner-forgot-password");
   const emailInput = document.getElementById("owner-auth-email");
-  const status = document.getElementById("owner-status");
+  const status = document.getElementById("owner-auth-feedback");
   const email = emailInput ? emailInput.value.trim() : "";
   if (!email) {
     status.textContent = "Enter your account email above first, then tap Forgot your password again.";
     status.className = "owner-status error";
-    if (emailInput) emailInput.focus();
+    if (emailInput) { emailInput.focus(); emailInput.scrollIntoView({behavior:"smooth",block:"center"}); }
     return;
   }
   const config = window.MOTORIQ_SUPABASE;
@@ -164,7 +164,8 @@ window.motorIQResetPassword = async function(event) {
     button.disabled = false;
   }
 };
+document.getElementById("owner-forgot-password")?.addEventListener("click", window.motorIQResetPassword);
 </script>
-<script type="module" src="owner-dashboard.js?v=6"></script>
+<script type="module" src="owner-dashboard.js?v=7"></script>
 </body>
 </html>
