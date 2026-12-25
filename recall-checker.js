@@ -87,8 +87,16 @@
           const component = escapeText(recall.Component || recall.component) || "Safety recall";
           item.append(makeNode("div", "recall-item-topline", campaign ? "CAMPAIGN " + campaign : "NHTSA RECALL"));
           item.append(makeNode("h5", "recall-item-title", component));
+          const manufacturer = escapeText(recall.Manufacturer || recall.manufacturer);
+          if (manufacturer) item.append(makeNode("p", "recall-item-meta", manufacturer));
+          const reportDate = escapeText(recall.ReportReceivedDate || recall.reportReceivedDate);
+          if (reportDate) item.append(makeNode("p", "recall-item-meta", "Report received: " + reportDate));
           const summary = escapeText(recall.Summary || recall.summary);
           if (summary) item.append(makeNode("p", "recall-item-summary", summary));
+          const consequence = escapeText(recall.Consequence || recall.consequence);
+          if (consequence) {
+            item.append(makeNode("p", "recall-item-remedy", "Potential safety risk: " + consequence));
+          }
           const remedy = escapeText(recall.Remedy || recall.remedy);
           if (remedy) item.append(makeNode("p", "recall-item-remedy", "Remedy: " + remedy));
           list.append(item);
