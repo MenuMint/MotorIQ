@@ -127,7 +127,7 @@
             </div>
             <p>Find independent repair shops and specialists in your neighborhood. Real expertise, without the guesswork.</p>
           </div>
-          <form class="location-search" id="mechanic-search">
+          <form class="location-search" id="mechanic-search" onsubmit="return motorIQSearch(event)">
             <label class="location-field"><span class="pin-icon" aria-hidden="true">⌖</span><input id="location-input" type="text" placeholder="Enter city or ZIP code" aria-label="City or ZIP code"><span class="location-hint">US LOCATIONS</span></label>
             <button class="button button-lime" type="submit">Find mechanics <span aria-hidden="true">→</span></button>
           </form>
@@ -218,6 +218,43 @@
       <p class="chat-disclaimer">MotorIQ offers general information, not a diagnosis. If your car feels unsafe, pull over and contact a professional.</p>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="nationwide-search.js?v=1"></script>
+    <script>
+      function motorIQSearch(event) {
+        event.preventDefault();
+        var input = document.getElementById("location-input");
+        var results = document.getElementById("mechanic-results");
+        var message = document.getElementById("results-message");
+        var place = input && input.value.trim();
+        if (!place) {
+          if (message) message.textContent = "Enter a U.S. city, state, or ZIP code.";
+          if (input) input.focus();
+          return false;
+        }
+        if (message) message.textContent = "Real repair shop results near " + place;
+        if (results) {
+          results.innerHTML = "";
+          var title = document.createElement("h3");
+          title.textContent = "Auto repair shops near " + place;
+          var note = document.createElement("p");
+          note.textContent = "Live map results. Choose a business on the map to view its details.";
+          var frame = document.createElement("iframe");
+          frame.title = "Auto repair shops near " + place;
+          frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent("auto repair shops near " + place) + "&output=embed";
+          frame.style.cssText = "display:block;width:100%;height:480px;border:0;border-radius:14px;margin-top:16px;";
+          frame.setAttribute("loading", "eager");
+          frame.setAttribute("allowfullscreen", "");
+          var link = document.createElement("a");
+          link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("auto repair shops near " + place);
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Open full map results";
+          link.style.cssText = "display:inline-block;margin-top:14px";
+          results.append(title, note, frame, link);
+          results.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return false;
+      }
+    </script>
+    <script src="nationwide-search.js?v=2"></script>
   </body>
 </html>
