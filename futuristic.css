@@ -1,0 +1,53 @@
+/* MotorIQ futuristic visual layer */
+:root{color-scheme:dark;--ink:#eaf6ff;--paper:#060b14;--lime:#16baff;--line:rgba(42,174,255,.25)}
+html,body{background:#060b14!important;color:#eaf6ff!important}
+body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#060b14!important}
+.site-header{position:absolute!important;background:rgba(4,10,20,.94)!important;color:#f4fbff!important;border-bottom:1px solid #1b8bd455!important;backdrop-filter:blur(18px)}
+.brand,.brand-accent{color:#38c4ff!important}.main-nav{color:#c6e5fa!important}
+.hero{background:radial-gradient(ellipse at 80% 35%,#06447b 0,transparent 45%),linear-gradient(120deg,#060b14,#0a1728)!important;color:#fff!important}
+.hero h1,.hero h1 em,.section-intro h2,.parts-copy h2{color:#f3faff!important}
+.hero h1 em,h2 em{color:#28bdff!important}
+.hero-description,.section-intro p,.parts-copy p{color:#a9c0d5!important}
+.eyebrow{color:#55caff!important}.eyebrow-line{background:#20baff!important;box-shadow:0 0 12px #20baff}
+.button-lime{background:linear-gradient(110deg,#087de0,#20c8ff)!important;color:white!important;box-shadow:0 0 25px #078be055!important;border-radius:8px!important}
+.button-dark{background:#102b46!important;color:white!important}
+.hero-visual{border:1px solid #20aaff88!important;box-shadow:0 0 55px #007bff55!important;overflow:hidden!important}
+.hero-visual>img{filter:brightness(.72) saturate(1.35)!important;animation:miDrive 16s ease-in-out infinite alternate!important}
+@keyframes miDrive{from{transform:scale(1.04) translateX(-1%)}to{transform:scale(1.18) translateX(1.5%)}}
+.hero-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#38c7ff38 50%,transparent 62%);background-size:220% 100%;animation:miScan 8s linear infinite}
+@keyframes miScan{from{background-position:100% 0}to{background-position:-120% 0}}
+.image-wash{background:linear-gradient(0deg,#020812dd,transparent 65%)!important}
+.hero-note{background:#0b1b2ddd!important;color:#fff!important;border:1px solid #20aaff88!important;backdrop-filter:blur(16px)}
+.note-icon{background:#079fe9!important;color:white!important}
+.hero-proof p,.hero-proof strong{color:#d7edff!important}
+.quick-help,.parts-section{background:#080f1b!important}
+.issue-card,.part-card{background:linear-gradient(145deg,#142940,#091523)!important;color:#f1f8ff!important;border:1px solid #208edb55!important;border-radius:12px!important}
+.issue-card:hover,.part-card:hover{border-color:#20baff!important;box-shadow:0 10px 35px #007bff33!important}
+.issue-title,.part-label{color:white!important}.issue-desc,.part-num{color:#9db8d0!important}
+.issue-arrow,.part-label span{color:#32bfff!important}.issue-icon{background:#12385a!important;color:#43caff!important}
+.mechanics-section{background:radial-gradient(ellipse at 80% 0%,#07366a77,transparent 45%),#080e19!important;border-block:1px solid #168bd555!important}
+.mechanics-heading h2{color:white!important}.mechanics-heading h2 em{color:#29baff!important}
+.mechanics-heading>p,.demo-note{color:#9ab0c7!important}
+.location-search{background:#112239!important;border:1px solid #269fe966!important;border-radius:10px}
+.location-field input{background:transparent!important;color:white!important}.location-field input::placeholder{color:#9ab0c7!important}
+.mechanic-card{background:#101f32!important;border:1px solid #269fe955!important;border-radius:12px!important;overflow:hidden}
+.mechanic-image img{filter:brightness(.76) saturate(1.2)!important;animation:miGarage 20s ease-in-out infinite alternate}
+@keyframes miGarage{from{transform:scale(1.02)}to{transform:scale(1.14) translateX(1%)}}
+.mechanic-info h3{color:white!important}.mechanic-info p,.rating small{color:#9bb3ca!important}
+.mechanic-type,.rating{color:#39c5ff!important}.mechanic-footer{border-color:#ffffff22!important}
+.distance-tag{background:#071b2ddd!important;color:#52ceff!important}
+.assistant-banner{background:radial-gradient(ellipse at 15% 50%,#0876d677,transparent 45%),#0d1b2d!important;border-block:1px solid #159fff55!important}
+.assistant-orb{background:radial-gradient(circle at 35% 30%,#77e6ff,#087bd7 70%)!important;color:white!important;box-shadow:0 0 35px #079fff99!important;animation:miPulse 3s ease-in-out infinite}
+@keyframes miPulse{50%{transform:scale(1.08);box-shadow:0 0 55px #079fffcc}}
+.assistant-banner h2{color:white!important}.assistant-banner h2 em{color:#35c5ff!important}
+.assistant-banner-copy>p{color:#a9bfd4!important}
+.site-footer{background:#040912!important;border-color:#168bd555!important;color:white!important}
+.site-footer p,.copyright{color:#91a8bf!important}.footer-links{color:#b9d2e8!important}
+.assistant-panel{background:#0d1a2a!important;border:1px solid #159fff88!important}
+.chat-header{background:#102b46!important}.chat-bubble.bot{background:#142a40!important;color:white!important}
+.chat-bubble.user{background:#087ec8!important;color:white!important}
+.chat-form{background:#091422!important;border-color:#168bd5!important}.chat-form input{background:transparent!important;color:white!important}
+.chat-suggestions button{background:#10243a!important;color:#bdeaff!important;border-color:#168bd5!important}
+.toast{background:#10243a!important;color:white!important}
+@media(max-width:650px){.site-header{background:#060d19f2!important}.menu-toggle span{background:white!important}.main-nav{background:#0b1727!important}.hero{background:#070d18!important}}
+@media(prefers-reduced-motion:reduce){.hero-visual>img,.mechanic-image img,.assistant-orb,.hero-visual:after{animation:none!important}}
