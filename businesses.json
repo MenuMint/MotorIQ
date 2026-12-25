@@ -42,5 +42,104 @@
     "phone": "727-207-4651",
     "approved": true,
     "source": "Official business website: https://www.willysautocustom.com/"
+  },
+  {
+    "name": "Dearing Automotive",
+    "category": "Auto repair / mechanic",
+    "city": "Austin",
+    "state": "TX",
+    "description": "Family-owned Austin repair shop offering maintenance, diagnostics, brake, electrical, and A/C services.",
+    "website": "https://www.dearingauto.com/",
+    "phone": "(512) 258-1006",
+    "approved": true,
+    "source": "Official business website: https://www.dearingauto.com/"
+  },
+  {
+    "name": "766 Auto Inc.",
+    "category": "Auto repair / mechanic",
+    "city": "Austin",
+    "state": "TX",
+    "description": "Independent East Austin repair shop providing maintenance, diagnostics, engine, brake, steering, and A/C services.",
+    "website": "https://www.766auto.com/",
+    "phone": "(512) 766-2886",
+    "approved": true,
+    "source": "Official business website: https://www.766auto.com/"
+  },
+  {
+    "name": "Budd & Company Automotive",
+    "category": "Auto repair / mechanic",
+    "city": "Seattle",
+    "state": "WA",
+    "description": "Automotive maintenance and repair shop with Rainier and MLK locations.",
+    "website": "https://www.buddandcompany.com/",
+    "phone": "(206) 324-0550",
+    "approved": true,
+    "source": "Official business website: https://www.buddandcompany.com/"
+  },
+  {
+    "name": "Urban Autocare",
+    "category": "Auto repair / mechanic",
+    "city": "Denver",
+    "state": "CO",
+    "description": "Locally owned automotive repair group offering maintenance, diagnostics, brakes, tires, and major repairs.",
+    "website": "https://www.urbanautocare.com/",
+    "phone": "(303) 355-5099",
+    "approved": true,
+    "source": "Official business website: https://www.urbanautocare.com/"
+  },
+  {
+    "name": "Mancinelli's Auto Repair Center",
+    "category": "Auto repair / mechanic",
+    "city": "Denver",
+    "state": "CO",
+    "description": "Full-service auto repair center offering maintenance, diagnostics, brakes, engine, exhaust, and transmission repairs.",
+    "website": "https://mancinellis.com/",
+    "phone": "(720) 330-3807",
+    "approved": true,
+    "source": "Official business website: https://mancinellis.com/"
+  },
+  {
+    "name": "Auto Haus",
+    "category": "Auto repair / mechanic",
+    "city": "Chicago",
+    "state": "IL",
+    "description": "Family-owned automotive shop offering German and European vehicle service, general repairs, and body work.",
+    "website": "https://autohausrepairs.com/",
+    "phone": "(773) 368-8270",
+    "approved": true,
+    "source": "Official business website: https://autohausrepairs.com/"
+  },
+  {
+    "name": "Bryden's Auto Service",
+    "category": "Auto repair / mechanic",
+    "city": "Phoenix",
+    "state": "AZ",
+    "description": "Family-owned Phoenix repair shop offering maintenance, diagnostics, brake, transmission, A/C, and performance services.",
+    "website": "https://www.brydensauto.com/",
+    "phone": "(602) 275-0291",
+    "approved": true,
+    "source": "Official business website: https://www.brydensauto.com/"
+  },
+  {
+    "name": "Fred's Wrigleyville Garage & Auto Repair",
+    "category": "Auto repair / mechanic",
+    "city": "Chicago",
+    "state": "IL",
+    "description": "Independent Chicago North Side garage providing full-service auto repair and maintenance.",
+    "website": "https://www.fredswrigleyvillegarage.com/",
+    "phone": "(773) 549-7777",
+    "approved": true,
+    "source": "Official business website: https://www.fredswrigleyvillegarage.com/"
+  },
+  {
+    "name": "Community Auto Repair",
+    "category": "Auto repair / mechanic",
+    "city": "Denver",
+    "state": "CO",
+    "description": "Full-service Denver repair shop offering maintenance and repairs from tires and brakes to major engine work.",
+    "website": "https://communityautorepairshop.com/",
+    "phone": "(303) 691-0717",
+    "approved": true,
+    "source": "Official business website: https://communityautorepairshop.com/"
   }
 ]
