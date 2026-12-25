@@ -152,6 +152,36 @@
           </div>
           
 
+          <div class="business-directory" id="directory">
+            <div class="eyebrow"><span class="eyebrow-line"></span> MOTORIQ NATIONWIDE DIRECTORY</div>
+            <h3>Find automotive businesses.</h3>
+            <p class="directory-intro">Search approved automotive businesses across the United States. Every listing is reviewed before it appears here.</p>
+            <div class="directory-filters">
+              <label class="directory-search-label">Search<input id="directory-search" type="search" placeholder="Business, service, or city" autocomplete="off"></label>
+              <label>Category
+                <select id="directory-category">
+                  <option value="">All categories</option>
+                  <option value="Auto repair / mechanic">Auto repair / mechanic</option>
+                  <option value="Car dealership">Car dealership</option>
+                  <option value="Auto detailing">Auto detailing</option>
+                  <option value="Car wash">Car wash</option>
+                  <option value="Window tint">Window tint</option>
+                  <option value="Vehicle wraps">Vehicle wraps</option>
+                  <option value="Tires / wheels">Tires / wheels</option>
+                  <option value="Auto body / collision">Auto body / collision</option>
+                  <option value="Performance / customization">Performance / customization</option>
+                  <option value="Automotive brand / retailer">Automotive brand / retailer</option>
+                  <option value="Other automotive business">Other automotive business</option>
+                </select>
+              </label>
+              <label>State<input id="directory-state" type="search" placeholder="State or abbreviation" autocomplete="off"></label>
+            </div>
+            <p class="directory-count" id="directory-count" role="status" aria-live="polite">Loading approved listings…</p>
+            <div class="directory-results" id="directory-results">
+              <div class="directory-empty"><strong>Loading directory</strong><span>Checking approved listings.</span></div>
+            </div>
+            <p class="directory-footnote">Only businesses reviewed and added by MOTORIQ are shown. Listings are not endorsements; confirm services, hours, and details directly with each business.</p>
+          </div>
           <div class="shop-join business-join" id="businesses">
             <div class="eyebrow"><span class="eyebrow-line"></span> FOR AUTOMOTIVE BUSINESSES</div>
             <h3>Put your business on the map.</h3>
@@ -260,6 +290,7 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="nationwide-search.js?v=6"></script>
+    <script src="business-directory.js?v=1"></script>
 
   </body>
 </html>
