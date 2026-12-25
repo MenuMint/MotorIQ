@@ -64,6 +64,28 @@ authForm.addEventListener("submit", async (event) => {
     message("You're signed in. Your listing stays pending until MOTORIQ reviews it.", "success");
   }
 });
+$("#owner-forgot-password").addEventListener("click", async () => {
+  const email = $("#owner-auth-email").value.trim();
+  if (!email) {
+    message("Enter your account email above first, then choose password recovery.", "error");
+    return;
+  }
+  const button = $("#owner-forgot-password");
+  button.disabled = true;
+  message("Requesting a password reset email…");
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    if (error) {
+      message(error.message, "error");
+      return;
+    }
+    message("If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.", "success");
+  } catch {
+    message("The reset request could not be completed. Please try again.", "error");
+  } finally {
+    button.disabled = false;
+  }
+});
 $("#owner-mode-toggle").addEventListener("click", () => {
   authMode = authMode === "signup" ? "signin" : "signup";
   $("#owner-auth-title").textContent = authMode === "signup" ? "Create your business account" : "Welcome back";
