@@ -52,8 +52,7 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 @media(max-width:650px){.site-header{background:#060d19f2!important}.menu-toggle span{background:white!important}.main-nav{background:#0b1727!important}.hero{background:#070d18!important}}
 @media(prefers-reduced-motion:reduce){.hero-visual>img,.mechanic-image img,.assistant-orb,.hero-visual:after{animation:none!important}}
 
-
-/* MotorIQ product cards — cleaner shopping layout */
+/* MotorIQ product cards — three-column shopping layout */
 .parts-section{
   align-items:start!important;
   gap:clamp(28px,4vw,58px)!important;
@@ -64,7 +63,7 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .parts-copy h2{letter-spacing:-2px}
 .parts-copy>p{font-size:14px!important;line-height:1.8!important}
 .parts-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
   gap:14px!important;
   align-items:stretch;
 }
@@ -97,8 +96,9 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
   color:#52caff;
   font-size:48px!important;
   text-shadow:0 0 22px #18aaff55;
+  position:relative;
 }
-.part-illustration svg{width:96px!important;height:96px!important}
+.part-illustration svg{width:96px!important;height:96px!important;filter:drop-shadow(0 8px 18px #008cff33)}
 .part-label{
   font-size:12px!important;
   padding-top:13px!important;
