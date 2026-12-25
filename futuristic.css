@@ -340,3 +340,26 @@ body.page-directory .business-directory{margin-top:0}
 .advertise-step p{margin:9px 0 0;color:#b7c8d8;line-height:1.6;font-size:.9rem}
 #partnership-form{scroll-margin-top:100px}
 @media(max-width:700px){.advertise-steps{grid-template-columns:1fr;gap:10px;margin:26px 0 34px}.advertise-step{padding:18px}.advertise-step>span{margin-bottom:10px}}
+
+
+/* MOTORIQ featured listing design preview */
+.featured-preview{margin:54px 0 12px;padding:clamp(22px,4vw,38px);border:1px solid rgba(56,196,255,.2);border-radius:22px;background:linear-gradient(145deg,rgba(12,31,49,.96),rgba(5,17,29,.96))}
+.featured-preview-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+.featured-preview-heading h3{font:750 clamp(1.55rem,3vw,2.25rem) Manrope,sans-serif;letter-spacing:-.04em;margin:14px 0 8px}
+.featured-preview-heading h3 em{font-style:normal;color:#38c4ff}
+.featured-preview-heading p{max-width:560px;color:#a9bdcf;line-height:1.65;margin:0}
+.preview-label{flex:0 0 auto;padding:9px 12px;border:1px solid rgba(56,196,255,.28);border-radius:999px;color:#8ddfff;font-size:.62rem;font-weight:800;letter-spacing:.09em}
+.featured-demo-card{display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden;border:1px solid rgba(120,174,210,.22);border-radius:17px;background:#091827}
+.featured-demo-image{position:relative;min-height:290px;background:linear-gradient(180deg,rgba(4,15,27,.05),rgba(4,15,27,.72)),url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1100&q=85") center/cover}
+.featured-demo-tag{position:absolute;top:17px;left:17px;padding:8px 11px;border-radius:6px;background:#36bfff;color:#041321;font-size:.63rem;font-weight:900;letter-spacing:.1em}
+.featured-demo-content{padding:clamp(20px,3vw,32px)}
+.featured-demo-topline{display:flex;justify-content:space-between;gap:12px;color:#66cfff;font-size:.63rem;font-weight:800;letter-spacing:.12em}
+.featured-demo-content h4{font:800 clamp(1.45rem,3vw,2rem) Manrope,sans-serif;margin:18px 0 6px;color:#f2f8ff}
+.featured-demo-category{color:#8ddfff;font-size:.83rem;font-weight:700;margin:0 0 16px}
+.featured-demo-description{color:#a9bdcf;font-size:.9rem;line-height:1.7;margin:0}
+.featured-demo-services{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0}
+.featured-demo-services span{padding:7px 10px;border:1px solid rgba(120,174,210,.2);border-radius:999px;color:#c6d9e8;font-size:.7rem}
+.featured-demo-link{display:inline-flex;align-items:center;gap:12px;color:#62d0ff;font-size:.83rem;font-weight:800;text-decoration:none}
+.featured-demo-link:hover{text-decoration:underline}
+.featured-preview-note{margin:13px 0 0;color:#8198aa;font-size:.7rem;line-height:1.6}
+@media(max-width:700px){.featured-preview{margin-top:36px;padding:20px 15px}.featured-preview-heading{flex-direction:column;gap:14px}.featured-demo-card{grid-template-columns:1fr}.featured-demo-image{min-height:190px}.featured-demo-content{padding:21px}.preview-label{font-size:.57rem}}
