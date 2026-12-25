@@ -77,7 +77,7 @@ authForm.addEventListener("submit", async (event) => {
 $("#owner-mode-toggle").addEventListener("click", () => {
   authMode = authMode === "signup" ? "signin" : "signup";
   $("#owner-auth-title").textContent = authMode === "signup" ? "Create your business account" : "Welcome back";
-  authForm.querySelector("button[type=submit]").textContent = authMode === "signup" ? "Create account" : "Sign in";
+  $("#owner-create-account").textContent = authMode === "signup" ? "Create account" : "Sign in";
   $("#owner-mode-toggle").textContent = authMode === "signup" ? "Already have an account? Sign in" : "Need an account? Create one";
   message("");
 });
