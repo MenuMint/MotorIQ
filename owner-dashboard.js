@@ -90,8 +90,10 @@ profileForm.addEventListener("submit", async (event) => {
   const { data: existing, error: lookupError } = await supabase.from("business_profiles")
     .select("id").eq("owner_id", user.id).maybeSingle();
   if (lookupError) return message("Could not check your saved listing. Run the database setup and try again.", "error");
+  const editable = { ...payload };
+  delete editable.owner_id;
   const result = existing
-    ? await supabase.from("business_profiles").update(payload).eq("id", existing.id).select().single()
+    ? await supabase.from("business_profiles").update(editable).eq("id", existing.id).select().single()
     : await supabase.from("business_profiles").insert(payload).select().single();
   if (result.error) return message(result.error.message, "error");
   await loadProfile(user);
