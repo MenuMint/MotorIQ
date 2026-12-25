@@ -382,3 +382,42 @@ body.page-directory .business-directory{margin-top:0}
 .featured-preview-includes li{position:relative;padding-left:17px;color:#a9bdcf;font-size:.75rem;line-height:1.55}
 .featured-preview-includes li:before{content:"✓";position:absolute;left:0;color:#58caff;font-weight:900}
 @media(max-width:700px){.featured-demo-facts{grid-template-columns:1fr}.featured-preview-includes{padding:15px}.featured-preview-includes ul{grid-template-columns:1fr;gap:8px}.featured-preview-includes li{font-size:.78rem}}
+
+
+/* MOTORIQ VIN recall checker */
+.recall-checker{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start;margin:58px 0 0;padding:30px;border:1px solid rgba(49,174,255,.28);border-radius:16px;background:radial-gradient(ellipse at 8% 0%,rgba(20,127,209,.16),transparent 50%),linear-gradient(145deg,#0b1929,#07111e);box-shadow:0 18px 55px rgba(0,0,0,.18)}
+.recall-checker-copy>.eyebrow{display:flex;align-items:center;gap:9px;color:#55caff!important;font-size:9px;font-weight:700;letter-spacing:1.7px}
+.recall-checker-copy h3{margin:13px 0 10px;color:#f2f9ff;font:800 clamp(25px,3vw,34px) "Manrope",sans-serif;letter-spacing:-1.1px;line-height:1.12}
+.recall-checker-copy h3 em{color:#35bdff;font-style:normal}
+.recall-checker-copy>p{max-width:440px;margin:0;color:#9eb8ce;font-size:12px;line-height:1.8}
+.recall-form{margin-top:24px}
+.recall-form>label{display:block;margin-bottom:8px;color:#d7e9f7;font-size:10px;font-weight:700;letter-spacing:.7px}
+.recall-input-row{display:flex;gap:9px}
+.recall-input-row input{width:100%;min-width:0;min-height:47px;padding:0 13px;border:1px solid rgba(91,166,214,.3);border-radius:7px;outline:none;background:#071321;color:#f1f8ff;font:600 13px "DM Sans",sans-serif;letter-spacing:1.2px;text-transform:uppercase}
+.recall-input-row input:focus{border-color:#2bbaff;box-shadow:0 0 0 3px rgba(43,186,255,.12)}
+.recall-input-row input::placeholder{color:#718da5;letter-spacing:0;text-transform:none}
+.recall-input-row button{flex:0 0 auto;white-space:nowrap}
+.recall-input-row button:disabled{opacity:.65;cursor:wait}
+.recall-form-note{margin:9px 0 0;color:#7894ad;font-size:10px;line-height:1.6}
+.recall-results{min-width:0}
+.recall-results-placeholder{display:flex;min-height:190px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:25px;border:1px dashed rgba(69,164,221,.28);border-radius:11px;background:rgba(3,13,24,.55);text-align:center}
+.recall-shield{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(53,189,255,.35);border-radius:50%;color:#54cbff;font-size:20px}
+.recall-results-placeholder strong{color:#e9f5ff;font:700 14px "Manrope",sans-serif}
+.recall-results-placeholder>span:last-child{color:#8da8bf;font-size:11px}
+.recall-result-panel{padding:19px;border:1px solid rgba(67,160,215,.25);border-radius:11px;background:rgba(4,16,29,.8)}
+.recall-result-panel.is-error{border-color:rgba(255,155,115,.38)}
+.recall-result-title{display:block;color:#f1f8ff;font:700 15px "Manrope",sans-serif}
+.recall-result-message{margin:8px 0 0;color:#a6bed2;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+.recall-vehicle-label,.recall-item-topline{color:#4dc5ff;font-size:9px;font-weight:800;letter-spacing:1.2px}
+.recall-vehicle-title{margin:7px 0;color:#f1f8ff;font:800 21px "Manrope",sans-serif;letter-spacing:-.5px}
+.recall-list{display:grid;gap:9px;margin-top:15px}
+.recall-item{padding:13px;border:1px solid rgba(73,146,190,.2);border-radius:8px;background:rgba(12,32,51,.7)}
+.recall-item-title{margin:6px 0;color:#edf7ff;font:700 13px "Manrope",sans-serif}
+.recall-item-summary,.recall-item-remedy{margin:6px 0 0;color:#9db5ca;font-size:10px;line-height:1.65;overflow-wrap:anywhere}
+.recall-vin-confirm{padding-top:11px;border-top:1px solid rgba(73,146,190,.2)}
+.recall-result-link{display:inline-flex;margin-top:13px;color:#61ceff;font-size:11px;font-weight:700;text-decoration:none}
+.recall-result-link:hover{text-decoration:underline}
+.recall-disclaimer{grid-column:1/-1;margin:0;color:#7893aa;font-size:10px;line-height:1.7}
+.recall-disclaimer a{color:#76ceff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.recall-checker{grid-template-columns:1fr;gap:18px;margin-top:38px;padding:20px}.recall-results-placeholder{min-height:135px}.recall-disclaimer{grid-column:1}}
+@media(max-width:430px){.recall-input-row{flex-direction:column}.recall-input-row button{width:100%;justify-content:center}}
