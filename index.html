@@ -229,43 +229,6 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="nationwide-search.js?v=6"></script>
-    <script>
-      (function () {
-        const form = document.getElementById("mechanic-search");
-        if (!form) return;
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          const input = document.getElementById("location-input");
-          const results = document.getElementById("mechanic-results");
-          const message = document.getElementById("results-message");
-          const location = input.value.trim();
-          if (!location) {
-            message.textContent = "Enter a U.S. city, state, or ZIP code.";
-            input.focus();
-            return;
-          }
-          message.textContent = "Live repair shop results for " + location;
-          results.replaceChildren();
-          const heading = document.createElement("h3");
-          heading.textContent = "Auto repair shops near " + location;
-          const note = document.createElement("p");
-          note.textContent = "Live Google Maps results. These shops are not MotorIQ partners; confirm services and availability directly.";
-          const map = document.createElement("iframe");
-          map.title = "Live auto repair shops near " + location;
-          map.src = "https://www.google.com/maps?q=" + encodeURIComponent("auto repair shops near " + location) + "&output=embed";
-          map.style.cssText = "display:block;width:100%;height:480px;border:0;border-radius:14px;margin-top:16px;background:#101820";
-          map.setAttribute("loading", "eager");
-          map.setAttribute("allowfullscreen", "");
-          const open = document.createElement("a");
-          open.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("auto repair shops near " + location);
-          open.target = "_blank";
-          open.rel = "noopener noreferrer";
-          open.textContent = "Open these results in Google Maps";
-          open.style.cssText = "display:inline-block;margin-top:14px;color:#55caff;font-weight:700";
-          results.append(heading, note, map, open);
-          results.scrollIntoView({behavior:"smooth",block:"start"});
-        });
-      })();
-    </script>
+
   </body>
 </html>
