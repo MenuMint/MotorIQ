@@ -90,51 +90,7 @@ document.querySelectorAll("[data-symptom]").forEach((button) => {
   });
 });
 
-document.querySelector("#mechanic-search").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const input = document.querySelector("#location-input");
-  const location = input.value.trim();
-  const message = document.querySelector("#results-message");
-  const results = document.querySelector("#mechanic-results");
 
-  if (!location) {
-    message.textContent = "Enter any U.S. city, state, or ZIP code to search";
-    input.focus();
-    showToast("Add a city or ZIP code first.");
-    return;
-  }
-
-  message.textContent = `Real repair shop map results near ${location}`;
-  results.replaceChildren();
-
-  const heading = document.createElement("div");
-  heading.className = "mechanic-info";
-  heading.style.cssText = "padding:20px 0 14px";
-  const title = document.createElement("h3");
-  title.textContent = `Auto repair shops near ${location}`;
-  const note = document.createElement("p");
-  note.textContent = "Live business results are supplied by Google Maps. Select a place on the map for its contact details, reviews, hours, and directions.";
-  heading.append(title, note);
-
-  const frame = document.createElement("iframe");
-  frame.title = `Google Maps auto repair search near ${location}`;
-  frame.src = "https://maps.google.com/maps?q=" + encodeURIComponent("auto repair mechanic near " + location) + "&output=embed";
-  frame.loading = "lazy";
-  frame.referrerPolicy = "no-referrer-when-downgrade";
-  frame.allowFullscreen = true;
-  frame.style.cssText = "width:100%;height:480px;border:0;border-radius:16px;background:#101820";
-
-  const link = document.createElement("a");
-  link.className = "text-link";
-  link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("auto repair mechanic near " + location);
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.textContent = "Open full results in Google Maps ↗";
-  link.style.cssText = "display:inline-block;margin-top:14px";
-
-  results.append(heading, frame, link);
-  results.scrollIntoView({ behavior: "smooth", block: "start" });
-});
 
 const menuToggle = document.querySelector(".menu-toggle");
 menuToggle.addEventListener("click", () => {
