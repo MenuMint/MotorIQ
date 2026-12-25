@@ -78,7 +78,7 @@ body.business-portal .site-header .main-nav a.active{position:relative!important
 <label class="owner-span">Email address<input class="owner-auth-input" id="owner-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
 <label class="owner-span">Password<input class="owner-auth-input" id="owner-auth-password" type="password" autocomplete="new-password" minlength="8" required></label>
 </div>
-<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password">Forgot your password?</button></div>
+<div class="owner-actions"><button class="button button-lime" type="button" id="owner-create-account">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password">Forgot your password?</button></div>
 </form>
 <p id="owner-auth-feedback" class="owner-status" role="status" aria-live="polite"></p>
 </section>
@@ -165,6 +165,27 @@ window.motorIQResetPassword = async function(event) {
   }
 };
 document.getElementById("owner-forgot-password")?.addEventListener("click", window.motorIQResetPassword);
+document.getElementById("owner-create-account")?.addEventListener("click", async function() {
+  const feedback = document.getElementById("owner-auth-feedback");
+  const email = document.getElementById("owner-auth-email").value.trim();
+  const password = document.getElementById("owner-auth-password").value;
+  const config = window.MOTORIQ_SUPABASE;
+  const isSignIn = this.textContent.trim().toLowerCase() === "sign in";
+  if (isSignIn) { document.getElementById("owner-auth-form").requestSubmit(); return; }
+  if (!email || !password) { feedback.textContent = "Please enter your email and password first."; feedback.className = "owner-status error"; return; }
+  if (password.length < 8) { feedback.textContent = "Your password must be at least 8 characters."; feedback.className = "owner-status error"; return; }
+  if (!config) { feedback.textContent = "MOTORIQ account settings did not load. Refresh the page and try again."; feedback.className = "owner-status error"; return; }
+  this.disabled = true; feedback.textContent = "Connecting to MOTORIQ account service…"; feedback.className = "owner-status";
+  try {
+    const response = await fetch(config.url + "/auth/v1/signup", {method:"POST",headers:{"Content-Type":"application/json","apikey":config.publishableKey},body:JSON.stringify({email,password})});
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.msg || data.message || data.error_description || data.error || "Account creation failed (HTTP " + response.status + ").");
+    feedback.textContent = data.session ? "Your account was created. You can now sign in." : "Your account was created. Check your email for a confirmation link, then return here to sign in.";
+    feedback.className = "owner-status success";
+  } catch (error) { feedback.textContent = error.message || "Could not connect. Check your internet connection and try again."; feedback.className = "owner-status error"; }
+  finally { this.disabled = false; }
+});
+
 </script>
 
 document.getElementById("owner-auth-form")?.addEventListener("submit", async function(event) {
