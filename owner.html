@@ -78,7 +78,7 @@ body.business-portal .site-header .main-nav a.active{position:relative!important
 <label class="owner-span">Email address<input class="owner-auth-input" id="owner-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
 <label class="owner-span">Password<input class="owner-auth-input" id="owner-auth-password" type="password" autocomplete="new-password" minlength="8" required></label>
 </div>
-<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password">Forgot your password?</button></div>
+<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button><button class="owner-switch" type="button" id="owner-forgot-password" onclick="window.motorIQResetPassword(event)">Forgot your password?</button></div>
 </form>
 </section>
 <section class="owner-card" id="owner-dashboard" hidden>
@@ -116,46 +116,55 @@ ownerMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", 
 </script>
 <script src="supabase-config.js?v=2"></script>
 <script>
-(() => {
+window.motorIQResetPassword = async function(event) {
+  if (event) event.preventDefault();
   const button = document.getElementById("owner-forgot-password");
   const emailInput = document.getElementById("owner-auth-email");
   const status = document.getElementById("owner-status");
-  if (!button || !emailInput || !status) return;
-  button.addEventListener("click", async () => {
-    const email = emailInput.value.trim();
-    if (!email) {
-      status.textContent = "Enter your account email above first, then choose password recovery.";
-      status.className = "owner-status error";
-      emailInput.focus();
-      return;
+  const email = emailInput ? emailInput.value.trim() : "";
+  if (!email) {
+    status.textContent = "Enter your account email above first, then tap Forgot your password again.";
+    status.className = "owner-status error";
+    if (emailInput) emailInput.focus();
+    return;
+  }
+  const config = window.MOTORIQ_SUPABASE;
+  if (!config || !config.url || !config.publishableKey) {
+    status.textContent = "The account service did not load. Refresh this page and try again.";
+    status.className = "owner-status error";
+    return;
+  }
+  button.disabled = true;
+  status.textContent = "Requesting a password reset email…";
+  status.className = "owner-status";
+  try {
+    const response = await fetch(config.url + "/auth/v1/recover", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": config.publishableKey
+      },
+      body: JSON.stringify({
+        email: email,
+        gotrue_meta_security: {},
+        redirect_to: window.location.origin + window.location.pathname
+      })
+    });
+    if (!response.ok) {
+      let detail = "";
+      try { const data = await response.json(); detail = data.msg || data.message || data.error_description || ""; } catch (_) {}
+      throw new Error(detail || "Supabase could not process the reset request (HTTP " + response.status + ").");
     }
-    const config = window.MOTORIQ_SUPABASE;
-    if (!config?.url || !config?.publishableKey) {
-      status.textContent = "Password recovery is unavailable because the account service did not load. Refresh and try again.";
-      status.className = "owner-status error";
-      return;
-    }
-    button.disabled = true;
-    status.textContent = "Requesting a password reset email…";
-    status.className = "owner-status";
-    try {
-      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
-      const client = createClient(config.url, config.publishableKey);
-      const { error } = await client.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
-      });
-      if (error) throw error;
-      status.textContent = "If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.";
-      status.className = "owner-status success";
-    } catch (error) {
-      status.textContent = error?.message || "The reset request could not be completed. Please try again.";
-      status.className = "owner-status error";
-    } finally {
-      button.disabled = false;
-    }
-  });
-})();
-</script>
-<script type="module" src="owner-dashboard.js?v=5"></script>
+    status.textContent = "If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.";
+    status.className = "owner-status success";
+  } catch (error) {
+    status.textContent = error.message || "The reset request failed. Please try again.";
+    status.className = "owner-status error";
+  } finally {
+    button.disabled = false;
+  }
+};
+</script>>
+<script type="module" src="owner-dashboard.js?v=6"></script>
 </body>
 </html>
