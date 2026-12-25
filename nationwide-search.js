@@ -63,6 +63,16 @@ function sendMessage(text) {
   window.setTimeout(() => addMessage(getAnswer(question), "bot"), 250);
 }
 
+document.querySelector("#vehicle-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const year = document.querySelector("#vehicle-year").value.trim();
+  const make = document.querySelector("#vehicle-make").value.trim();
+  const model = document.querySelector("#vehicle-model").value.trim();
+  if (!year || !make || !model) return;
+  openAssistant();
+  sendMessage(`My vehicle is a ${year} ${make} ${model}. Please use these details when helping me with car questions.`);
+});
+
 document.querySelectorAll("[data-open-assistant]").forEach((button) => {
   button.addEventListener("click", (event) => {
     event.preventDefault();
