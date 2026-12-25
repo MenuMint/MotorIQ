@@ -141,5 +141,115 @@
     "phone": "(303) 691-0717",
     "approved": true,
     "source": "Official business website: https://communityautorepairshop.com/"
+  },
+  {
+    "name": "Metroplex Customs",
+    "category": "Performance / customization",
+    "city": "Irving",
+    "state": "TX",
+    "description": "Custom wheels and tires, suspension lift kits, vehicle wraps, PPF, and window tint.",
+    "website": "https://metroplexcustoms.com/",
+    "phone": "(972) 399-0378",
+    "approved": true,
+    "source": "Official website: https://metroplexcustoms.com/"
+  },
+  {
+    "name": "Car Effex",
+    "category": "Performance / customization",
+    "city": "Sewell",
+    "state": "NJ",
+    "description": "Automotive appearance, performance, accessories, wraps, and installation services.",
+    "website": "https://www.careffex.com/",
+    "phone": "(856) 468-3800",
+    "approved": true,
+    "source": "Official website: https://www.careffex.com/"
+  },
+  {
+    "name": "Wayside Customz",
+    "category": "Performance / customization",
+    "city": "Houston",
+    "state": "TX",
+    "description": "Custom wheels, tires, lift and lowering kits, wraps, and truck accessories.",
+    "website": "https://www.waysidecustomz.com/",
+    "phone": "(346) 233-3333",
+    "approved": true,
+    "source": "Official website: https://www.waysidecustomz.com/"
+  },
+  {
+    "name": "California Customs",
+    "category": "Performance / customization",
+    "city": "Fort Smith",
+    "state": "AR",
+    "description": "Truck and vehicle customization including wheels, tires, window tint, wraps, suspension, and accessories.",
+    "website": "https://www.calcustoms.net/",
+    "phone": "(479) 646-3207",
+    "approved": true,
+    "source": "Official website: https://www.calcustoms.net/"
+  },
+  {
+    "name": "Auto Styles",
+    "category": "Performance / customization",
+    "city": "Oldsmar",
+    "state": "FL",
+    "description": "Auto and marine customization including audio, window tint, vinyl wraps, upholstery, and accessories.",
+    "website": "https://autostyles.net/",
+    "phone": "(813) 430-7000",
+    "approved": true,
+    "source": "Official website: https://autostyles.net/"
+  },
+  {
+    "name": "Automotion Customs",
+    "category": "Performance / customization",
+    "city": "Warner Robins",
+    "state": "GA",
+    "description": "Vehicle customization and aftermarket installations including wheels, tires, lift kits, leather interiors, and truck accessories.",
+    "website": "https://automotioncustoms.com/",
+    "phone": "(478) 744-9501",
+    "approved": true,
+    "source": "Official website: https://automotioncustoms.com/"
+  },
+  {
+    "name": "Unique - Automotive Experts",
+    "category": "Performance / customization",
+    "city": "Spartanburg",
+    "state": "SC",
+    "description": "Automotive upgrades including audio, lighting, window tint, and truck customization.",
+    "website": "https://unique9080.com/",
+    "phone": "(864) 595-0091",
+    "approved": true,
+    "source": "Official website: https://unique9080.com/"
+  },
+  {
+    "name": "American Imports",
+    "category": "Auto repair / mechanic",
+    "city": "Forest Lake",
+    "state": "MN",
+    "description": "Independent auto repair and maintenance for domestic and import vehicles.",
+    "website": "https://americanimportsmn.com/",
+    "phone": "(651) 272-5455",
+    "approved": true,
+    "source": "Official website: https://americanimportsmn.com/"
+  },
+  {
+    "name": "Independent Auto Center",
+    "category": "Auto repair / mechanic",
+    "city": "Pasadena",
+    "state": "MD",
+    "description": "Automotive repair and maintenance, with a focus on Honda and Acura service.",
+    "website": "https://www.independentautocenter.com/",
+    "phone": "(410) 544-0566",
+    "approved": true,
+    "source": "Official website: https://www.independentautocenter.com/"
+  },
+  {
+    "name": "Independent Auto and Diesel Repair",
+    "category": "Auto repair / mechanic",
+    "city": "Jamestown",
+    "state": "TN",
+    "description": "Full-service gas and light-duty diesel repair, diagnostics, maintenance, brakes, tires, and fleet service.",
+    "website": "https://independentautodieselrepair.com/",
+    "phone": "(931) 863-2888",
+    "approved": true,
+    "source": "Official website: https://independentautodieselrepair.com/"
   }
 ]
