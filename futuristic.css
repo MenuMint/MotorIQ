@@ -181,28 +181,30 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 @media(max-width:650px){.business-join{padding:21px 16px}.business-form-grid{grid-template-columns:1fr}.business-submit-form .button{width:100%}}
 
 
-/* MOTORIQ approved nationwide business directory */
-.business-directory{margin:0 0 42px;padding:28px;border:1px solid rgba(32,170,255,.28);border-radius:18px;background:linear-gradient(145deg,rgba(13,37,62,.82),rgba(6,17,30,.94))}
-.business-directory h3{margin:12px 0;color:#f4fbff;font:700 clamp(22px,3vw,30px) "Manrope",sans-serif}
-.directory-intro{max-width:680px;color:#a9bfd4;font-size:12px;line-height:1.75}
-.directory-filters{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:12px;margin:20px 0 12px}
-.directory-filters label{display:flex;flex-direction:column;gap:7px;color:#cce8fb;font-size:10px;font-weight:600}
-.directory-filters input,.directory-filters select{width:100%;min-width:0;padding:12px 13px;border:1px solid #268ed055;border-radius:8px;background:#071321;color:#f4fbff;font:12px "DM Sans",sans-serif;outline:none}
-.directory-filters input::placeholder{color:#7f9ab3}
-.directory-filters input:focus,.directory-filters select:focus{border-color:#35c5ff;box-shadow:0 0 0 2px #35c5ff22}
+/* MOTORIQ approved nationwide business directory — cleaner layout */
+.business-directory{margin:0 0 42px;padding:clamp(22px,3.5vw,36px);border:1px solid rgba(148,178,201,.18);border-radius:20px;background:#0b1722;box-shadow:0 18px 48px rgba(0,0,0,.14)}
+.business-directory>.eyebrow{color:#8da6b9;font-size:9px;letter-spacing:1.6px}
+.business-directory h3{margin:10px 0 8px;color:#f5f8fa;font:700 clamp(24px,3vw,32px) "Manrope",sans-serif;letter-spacing:-.7px}
+.directory-intro{max-width:620px;margin:0;color:#9eafbd;font-size:13px;line-height:1.7}
+.directory-filters{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(150px,1fr) minmax(130px,.8fr);gap:12px;margin:24px 0 16px;padding:16px;border:1px solid rgba(148,178,201,.12);border-radius:14px;background:#101f2c}
+.directory-filters label{display:flex;flex-direction:column;gap:8px;color:#b9c8d3;font-size:10px;font-weight:600;letter-spacing:.35px}
+.directory-filters input,.directory-filters select{width:100%;min-width:0;min-height:44px;padding:0 13px;border:1px solid rgba(148,178,201,.2);border-radius:9px;background:#09141e;color:#f3f7fa;font:12px "DM Sans",sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}
+.directory-filters input::placeholder{color:#718596}
+.directory-filters input:focus,.directory-filters select:focus{border-color:#a9d957;box-shadow:0 0 0 3px rgba(169,217,87,.12)}
 .directory-filters select{color-scheme:dark}
-.directory-count{margin:14px 0;color:#55caff;font-size:10px;font-weight:700;letter-spacing:.3px}
-.directory-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.directory-card{min-width:0;padding:17px;border:1px solid #268ed044;border-radius:12px;background:linear-gradient(145deg,#10243a,#091523)}
-.directory-card h4{margin:7px 0;color:#f4fbff;font:700 16px "Manrope",sans-serif;overflow-wrap:anywhere}
-.directory-card p{margin:7px 0;color:#a9bfd4;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
-.directory-card .directory-category{color:#55caff;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.directory-card .directory-location{color:#d8edff;font-size:10px}
-.directory-card-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
-.directory-card-links a{color:#55caff;font-size:10px;font-weight:700;text-decoration:none}
-.directory-card-links a:hover{text-decoration:underline}
-.directory-empty{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;padding:28px;border:1px dashed #268ed077;border-radius:12px;background:#091827;color:#f4fbff}
+.directory-count{margin:0 0 12px;color:#a9d957;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.directory-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.directory-card{min-width:0;padding:20px;border:1px solid rgba(148,178,201,.16);border-radius:13px;background:#101f2c;transition:transform .18s,border-color .18s}
+.directory-card:hover{transform:translateY(-2px);border-color:rgba(169,217,87,.45)}
+.directory-card h4{margin:9px 0 5px;color:#f5f8fa;font:700 17px "Manrope",sans-serif;letter-spacing:-.25px;overflow-wrap:anywhere}
+.directory-card p{margin:8px 0;color:#aab9c5;font-size:12px;line-height:1.65;overflow-wrap:anywhere}
+.directory-card .directory-category{color:#a9d957;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.directory-card .directory-location{color:#d2dde5;font-size:11px}
+.directory-card-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:13px;border-top:1px solid rgba(148,178,201,.12)}
+.directory-card-links a{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border:1px solid rgba(169,217,87,.3);border-radius:7px;color:#d4edaa;font-size:10px;font-weight:700;text-decoration:none}
+.directory-card-links a:hover{background:rgba(169,217,87,.1);text-decoration:none}
+.directory-empty{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:28px 22px;border:1px dashed rgba(148,178,201,.25);border-radius:13px;background:#101f2c;color:#f5f8fa;text-align:left}
 .directory-empty strong{font:700 15px "Manrope",sans-serif}
-.directory-empty span{color:#9eb8ce;font-size:11px;line-height:1.6}
-.directory-footnote{margin:16px 0 0;color:#819bb4;font-size:9px;line-height:1.6}
-@media(max-width:650px){.business-directory{padding:21px 16px}.directory-filters{grid-template-columns:1fr}.directory-results{grid-template-columns:1fr}}
+.directory-empty span{color:#9eafbd;font-size:12px;line-height:1.6}
+.directory-footnote{margin:15px 0 0;color:#718596;font-size:10px;line-height:1.65}
+@media(max-width:700px){.business-directory{padding:22px 16px}.directory-filters{grid-template-columns:1fr;padding:13px}.directory-results{grid-template-columns:1fr}.directory-empty{padding:22px 17px}}
