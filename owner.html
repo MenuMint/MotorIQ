@@ -15,7 +15,7 @@
 <style>
 html,body.business-portal{margin:0!important;min-height:100%!important;overflow-x:hidden!important;background:#060b14!important;color:#edf7ff!important}
 body.business-portal{display:block!important;position:static!important;padding:0!important}
-body.business-portal header.site-header{display:none!important}
+body.business-portal header.site-header{display:flex!important;position:sticky!important;top:0!important;left:auto!important;right:auto!important;z-index:50!important;width:100%!important;min-height:66px!important;height:auto!important;align-items:center!important;justify-content:space-between!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:12px!important;padding:10px clamp(12px,3vw,32px)!important;background:rgba(4,10,20,.98)!important;border-bottom:1px solid rgba(75,190,255,.22)!important;box-sizing:border-box!important;overflow:visible!important}
 body.business-portal main.owner-shell{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;margin:0 auto!important;padding:42px 20px 90px!important;width:100%!important;max-width:940px!important;min-height:100vh!important;box-sizing:border-box!important;z-index:1!important}
 .owner-shell{max-width:940px;margin:0 auto;padding:64px 20px 100px;color:#edf7ff}
 .owner-kicker{color:#55caff;font-size:10px;font-weight:800;letter-spacing:2px}
@@ -41,13 +41,25 @@ body.business-portal main.owner-shell{display:block!important;position:relative!
 @media(max-width:620px){.owner-span{grid-column:auto}.owner-metrics{grid-template-columns:1fr}.owner-shell{padding-top:30px!important}.owner-card{margin-top:22px!important;padding:21px 17px!important}.owner-card h2{font-size:20px!important}}
 
 /* Business portal emergency layout isolation: no header element can overlap the account form */
-.business-portal header.site-header{display:none!important;position:static!important;height:0!important;min-height:0!important;overflow:hidden!important}
-.business-portal main.owner-shell{display:block!important;position:relative!important;inset:auto!important;clear:both!important;transform:none!important;margin:0 auto!important;padding:36px 20px 90px!important;width:100%!important;max-width:940px!important;box-sizing:border-box!important;z-index:0!important}
+.business-portal header.site-header{display:flex!important;position:sticky!important;top:0!important;z-index:50!important;height:auto!important;min-height:66px!important;overflow:visible!important}
+.business-portal main.owner-shell{display:block!important;position:relative!important;inset:auto!important;clear:both!important;transform:none!important;margin:0 auto!important;padding:30px 20px 90px!important;width:100%!important;max-width:940px!important;box-sizing:border-box!important;z-index:1!important}
+body.business-portal .site-header .brand{flex:0 0 auto!important;white-space:nowrap!important}
+body.business-portal .site-header .menu-toggle{display:none!important}
+body.business-portal .site-header .main-nav{display:flex!important;position:static!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,1.2vw,18px)!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;white-space:nowrap!important}
+body.business-portal .site-header .main-nav a{display:inline-flex!important;flex:0 0 auto!important;padding:10px 0!important;color:#c5d5e3!important;font-size:clamp(9px,.9vw,12px)!important;font-weight:700!important}
+body.business-portal .site-header .main-nav a.active{color:#fff!important;border-bottom:2px solid #fff!important}
+@media(max-width:760px){
+ body.business-portal .site-header{display:block!important;padding:10px 12px 0!important}
+ body.business-portal .site-header .brand{display:inline-flex!important;margin:0 0 9px!important}
+ body.business-portal .site-header .main-nav{display:flex!important;width:calc(100% + 24px)!important;margin:0 -12px!important;padding:0 12px!important;gap:20px!important;justify-content:flex-start!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;border-top:1px solid rgba(75,190,255,.15)!important}
+ body.business-portal .site-header .main-nav::-webkit-scrollbar{display:none!important}
+ body.business-portal .site-header .main-nav a{font-size:11px!important;padding:12px 0!important}
+}
 @media(max-width:650px){.business-portal main.owner-shell{padding:24px 16px 70px!important}}
 </style>
 </head>
 <body class="business-portal">
-<header class="site-header" hidden>
+<header class="site-header">
 <a class="brand" href="index.html"><span>Motor<span class="brand-accent">IQ</span></span></a>
 <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
 <nav class="main-nav" aria-label="Main navigation">
