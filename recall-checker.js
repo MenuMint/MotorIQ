@@ -58,6 +58,10 @@
       const year = escapeText(vehicle && vehicle.ModelYear);
       const make = escapeText(vehicle && vehicle.Make);
       const model = escapeText(vehicle && vehicle.Model);
+      const decodeErrors = escapeText(vehicle && vehicle.ErrorCode);
+      if (decodeErrors && decodeErrors !== "0") {
+        throw new Error("NHTSA reported a VIN decoding issue. Check the VIN carefully or use the official NHTSA lookup.");
+      }
       if (!year || !make || !model || !/^\d{4}$/.test(year) || /^(0|Not Applicable|Error)/i.test(make) || /^(0|Not Applicable|Error)/i.test(model)) {
         throw new Error("NHTSA could not identify the year, make, and model from that VIN. Double-check the VIN or use the official NHTSA lookup.");
       }
