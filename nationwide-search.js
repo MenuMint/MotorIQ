@@ -92,6 +92,46 @@ document.querySelectorAll("[data-symptom]").forEach((button) => {
 
 
 
+document.querySelector("#mechanic-search").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#location-input");
+  const location = input.value.trim();
+  const message = document.querySelector("#results-message");
+  const results = document.querySelector("#mechanic-results");
+
+  if (!location) {
+    message.textContent = "Enter a U.S. city, state, or ZIP code.";
+    input.focus();
+    return;
+  }
+
+  message.textContent = "Live repair shop search for " + location;
+  results.replaceChildren();
+
+  const title = document.createElement("h3");
+  title.textContent = "Auto repair shops near " + location;
+  const note = document.createElement("p");
+  note.textContent = "These are live Google Maps search results, not MotorIQ partner listings. Check each shop's details before visiting.";
+
+  const frame = document.createElement("iframe");
+  frame.title = "Live auto repair shop map near " + location;
+  frame.src = "https://www.google.com/maps?q=" + encodeURIComponent("auto repair shops near " + location) + "&output=embed";
+  frame.style.cssText = "display:block;width:100%;height:480px;border:0;border-radius:14px;margin-top:16px;background:#101820";
+  frame.setAttribute("loading", "eager");
+  frame.setAttribute("allowfullscreen", "");
+  frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+
+  const link = document.createElement("a");
+  link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("auto repair shops near " + location);
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Open live repair shop results in Google Maps";
+  link.style.cssText = "display:inline-block;margin-top:14px;color:#55caff;font-weight:700";
+
+  results.append(title, note, frame, link);
+  results.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 const menuToggle = document.querySelector(".menu-toggle");
 menuToggle.addEventListener("click", () => {
   const nav = document.querySelector(".main-nav");
