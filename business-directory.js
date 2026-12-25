@@ -1,6 +1,7 @@
 /* MOTORIQ nationwide directory: only records manually approved in businesses.json are displayed. */
 (() => {
   const dataUrl = new URL("./businesses.json?v=1", document.currentScript.src);
+  const supabaseConfig = window.MOTORIQ_SUPABASE;
   const searchInput = document.querySelector("#directory-search");
   const categorySelect = document.querySelector("#directory-category");
   const stateInput = document.querySelector("#directory-state");
@@ -113,20 +114,42 @@
     control.addEventListener("change", render);
   });
 
-  fetch(dataUrl, { cache: "no-store" })
+  const staticListings = fetch(dataUrl, { cache: "no-store" })
     .then((response) => {
       if (!response.ok) throw new Error("Directory data could not be loaded.");
       return response.json();
     })
     .then((data) => {
       if (!Array.isArray(data)) throw new Error("Directory data format is invalid.");
-      approvedBusinesses = data.filter((business) =>
+      return data.filter((business) =>
         business && business.approved === true &&
         typeof business.name === "string" &&
         typeof business.category === "string" &&
         typeof business.city === "string" &&
         typeof business.state === "string"
       );
+    });
+
+  const ownerListings = supabaseConfig ? fetch(
+    supabaseConfig.url + "/rest/v1/business_profiles?select=business_name,category,city,state,description,website,phone&approval_status=eq.approved",
+    { headers: { apikey: supabaseConfig.publishableKey }, cache: "no-store" }
+  ).then((response) => response.ok ? response.json() : []).then((rows) =>
+    Array.isArray(rows) ? rows.map((row) => ({
+      name: row.business_name, category: row.category, city: row.city, state: row.state,
+      description: row.description, website: row.website, phone: row.phone, approved: true
+    })) : []
+  ).catch(() => []) : Promise.resolve([]);
+
+  Promise.all([staticListings, ownerListings])
+    .then(([staticRows, ownerRows]) => {
+      const merged = [...staticRows, ...ownerRows];
+      const seen = new Set();
+      approvedBusinesses = merged.filter((business) => {
+        const key = normalize(business.name) + "|" + normalize(business.city) + "|" + normalize(business.state);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
       render();
     })
     .catch(() => {
