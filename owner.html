@@ -36,24 +36,10 @@
 .owner-note{padding:14px;border-left:2px solid #46c5ff;background:rgba(42,151,210,.08);color:#9fb8cc;font-size:12px;line-height:1.65}
 @media(max-width:620px){.owner-grid{grid-template-columns:1fr}.owner-span{grid-column:auto}.owner-metrics{grid-template-columns:1fr}.owner-shell{padding-top:42px}}
 
-/* Business portal: remove overlay navigation entirely so the form always starts below the header */
-.business-portal .site-header{
- position:relative!important;inset:auto!important;z-index:1!important;
- display:flex!important;align-items:center!important;justify-content:flex-start!important;
- width:100%!important;height:64px!important;min-height:64px!important;
- padding:0 20px!important;margin:0!important;overflow:visible!important;
-}
-.business-portal .site-header .menu-toggle,
-.business-portal .site-header .main-nav{display:none!important}
-.business-portal .owner-shell{
- display:block!important;position:relative!important;clear:both!important;
- width:100%!important;max-width:940px!important;margin:0 auto!important;
- padding:36px 20px 90px!important;box-sizing:border-box!important;
-}
-@media(max-width:650px){
- .business-portal .site-header{height:58px!important;min-height:58px!important;padding:0 16px!important}
- .business-portal .owner-shell{padding:28px 16px 70px!important}
-}
+/* Business portal emergency layout isolation: no header element can overlap the account form */
+.business-portal header.site-header{display:none!important;position:static!important;height:0!important;min-height:0!important;overflow:hidden!important}
+.business-portal main.owner-shell{display:block!important;position:relative!important;inset:auto!important;clear:both!important;transform:none!important;margin:0 auto!important;padding:36px 20px 90px!important;width:100%!important;max-width:940px!important;box-sizing:border-box!important;z-index:0!important}
+@media(max-width:650px){.business-portal main.owner-shell{padding:24px 16px 70px!important}}
 </style>
 </head>
 <body class="business-portal">
