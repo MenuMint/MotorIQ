@@ -47,6 +47,7 @@
         <a href="#car-help">Car help</a>
         <a href="#mechanics">Find a mechanic</a>
         <a href="#parts">Parts &amp; gear</a>
+        <a href="#businesses">For businesses</a>
       </nav>
       <button class="button button-small button-dark" data-open-assistant>
         <span class="sparkle" aria-hidden="true">✳</span> Ask MotorIQ
@@ -151,12 +152,42 @@
           </div>
           
 
-          <div class="shop-join" style="margin-top:42px;padding:30px;border:1px solid rgba(100,170,255,.28);border-radius:18px;background:rgba(25,48,75,.28)">
-            <div class="eyebrow"><span class="eyebrow-line"></span> FOR REPAIR SHOPS</div>
-            <h3 style="margin:12px 0">Own a repair shop?</h3>
-            <p>Get your shop in front of drivers looking for help. MotorIQ is building its repair-shop network and is welcoming early partners.</p>
-            <a class="button button-lime" style="display:inline-flex;margin-top:14px" href="mailto:motoriq597@gmail.com?subject=List%20my%20repair%20shop%20on%20MotorIQ&amp;body=Shop%20name%3A%0ACity%20and%20state%3A%0AWebsite%20or%20social%20link%3A%0AServices%3A%0ABest%20contact%3A">Apply to join MotorIQ <span aria-hidden="true">↗</span></a>
-            <p class="demo-note" style="margin-top:12px">Early partner inquiries are free. Any future paid placement or referral arrangement will be agreed on in advance.</p>
+          <div class="shop-join business-join" id="businesses">
+            <div class="eyebrow"><span class="eyebrow-line"></span> FOR AUTOMOTIVE BUSINESSES</div>
+            <h3>Put your business on the map.</h3>
+            <p>Own a repair shop, dealership, detailing studio, wrap shop, tire shop, or automotive brand? Send your details to MOTORIQ for review and possible inclusion in our growing nationwide directory.</p>
+            <form class="business-submit-form" action="https://formsubmit.co/motoriq597@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="New MOTORIQ business submission">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="business-honeypot" aria-hidden="true">
+              <div class="business-form-grid">
+                <label>Business name<input type="text" name="Business name" placeholder="Your business name" required maxlength="100"></label>
+                <label>Business type
+                  <select name="Business type" required>
+                    <option value="" selected disabled>Select a category</option>
+                    <option>Auto repair / mechanic</option>
+                    <option>Car dealership</option>
+                    <option>Auto detailing</option>
+                    <option>Car wash</option>
+                    <option>Window tint</option>
+                    <option>Vehicle wraps</option>
+                    <option>Tires / wheels</option>
+                    <option>Auto body / collision</option>
+                    <option>Performance / customization</option>
+                    <option>Automotive brand / retailer</option>
+                    <option>Other automotive business</option>
+                  </select>
+                </label>
+                <label>City and state<input type="text" name="City and state" placeholder="e.g. Dallas, TX" required maxlength="100"></label>
+                <label>Business email<input type="email" name="Business email" placeholder="you@business.com" required maxlength="150"></label>
+                <label>Website or social link<input type="url" name="Website or social link" placeholder="https://" maxlength="300"></label>
+                <label>Phone (optional)<input type="tel" name="Business phone" placeholder="Business phone number" maxlength="40"></label>
+              </div>
+              <label class="business-wide-label">Services or a short description<textarea name="Services and description" rows="4" placeholder="Tell us what your business offers..." maxlength="1200"></textarea></label>
+              <label class="business-consent"><input type="checkbox" name="Permission to review listing" value="Yes" required><span>I confirm I’m authorized to submit these business details and agree that MOTORIQ may contact me about this submission.</span></label>
+              <button class="button button-lime" type="submit">Submit business details <span aria-hidden="true">→</span></button>
+              <p class="demo-note">Submissions are sent to MOTORIQ for review. Sending a form does not guarantee a listing or imply a paid partnership. The first submission may trigger an email confirmation from our form service.</p>
+            </form>
           </div>
         </div>
       </section>
@@ -214,7 +245,7 @@
     <footer class="site-footer">
       <a class="brand brand-footer" href="#"><span class="brand-mark" aria-hidden="true">M</span><span>Motor<span class="brand-accent">IQ</span></span></a>
       <p>Clearer car care for wherever the road takes you.</p>
-      <div class="footer-links"><a href="#car-help">Car help</a><a href="#mechanics">Mechanics</a><a href="#parts">Parts</a><a href="mailto:motoriq597@gmail.com">Contact</a></div>
+      <div class="footer-links"><a href="#car-help">Car help</a><a href="#mechanics">Mechanics</a><a href="#parts">Parts</a><a href="#businesses">For businesses</a><a href="mailto:motoriq597@gmail.com">Contact</a></div>
       <span class="copyright">© 2025 MotorIQ. Made for the road ahead.</span>
     </footer>
 
