@@ -237,7 +237,9 @@ h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -4px
   .assistant-panel { right: 10px; bottom: 10px; width: calc(100vw - 20px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } 
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
 /* MOTORIQ — FUTURISTIC MODE */
 :root {
   --ink:#edf7ff;
@@ -380,7 +382,4 @@ body {background:#070b13;color:#edf7ff}
 @media(prefers-reduced-motion:reduce) {
   .hero-visual > img,.mechanic-image img,
   .assistant-orb,.hero-visual::before {animation:none}
-}
-
-  .hero-visual > img { animation: none; transform: none; }
 }
