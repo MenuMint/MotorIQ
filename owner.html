@@ -40,6 +40,7 @@
 <body class="page-owner">
 <header class="site-header">
 <a class="brand" href="index.html"><span>Motor<span class="brand-accent">IQ</span></span></a>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
 <nav class="main-nav" aria-label="Main navigation">
 <a href="index.html">Home</a><a href="car-help.html">Car help</a><a href="mechanics.html">Mechanics</a><a href="parts.html">Parts &amp; gear</a><a href="directory.html">Directory</a><a href="advertise.html">Advertise</a><a href="owner.html" class="active" aria-current="page">Business login</a>
 </nav>
@@ -79,6 +80,19 @@
 </section>
 <p class="owner-status" id="owner-status" role="status" aria-live="polite"></p>
 </main>
+<script>
+const ownerMenuButton = document.querySelector(".menu-toggle");
+const ownerMenu = document.querySelector(".main-nav");
+ownerMenuButton?.addEventListener("click", () => {
+  const isOpen = ownerMenu.classList.toggle("open");
+  ownerMenuButton.setAttribute("aria-expanded", String(isOpen));
+  ownerMenuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+});
+ownerMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  ownerMenu.classList.remove("open");
+  ownerMenuButton?.setAttribute("aria-expanded", "false");
+}));
+</script>
 <script src="supabase-config.js?v=1"></script>
 <script type="module" src="owner-dashboard.js?v=1"></script>
 </body>
