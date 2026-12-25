@@ -41,7 +41,10 @@ using (owner_id = (select auth.uid()))
 with check (owner_id = (select auth.uid()));
 
 grant usage on schema public to anon, authenticated;
-grant select on public.business_profiles to anon, authenticated;
+revoke select on public.business_profiles from anon;
+grant select (id, business_name, category, city, state, website, phone, description, approval_status, featured_tier, created_at, updated_at)
+  on public.business_profiles to anon;
+grant select on public.business_profiles to authenticated;
 grant insert (owner_id, business_name, category, city, state, email, website, phone, description)
   on public.business_profiles to authenticated;
 grant update (business_name, category, city, state, email, website, phone, description)
