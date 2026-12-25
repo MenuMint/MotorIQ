@@ -51,3 +51,76 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .toast{background:#10243a!important;color:white!important}
 @media(max-width:650px){.site-header{background:#060d19f2!important}.menu-toggle span{background:white!important}.main-nav{background:#0b1727!important}.hero{background:#070d18!important}}
 @media(prefers-reduced-motion:reduce){.hero-visual>img,.mechanic-image img,.assistant-orb,.hero-visual:after{animation:none!important}}
+
+
+/* MotorIQ product cards — cleaner shopping layout */
+.parts-section{
+  align-items:start!important;
+  gap:clamp(28px,4vw,58px)!important;
+  padding-top:100px!important;
+  padding-bottom:100px!important;
+}
+.parts-copy{position:sticky;top:100px}
+.parts-copy h2{letter-spacing:-2px}
+.parts-copy>p{font-size:14px!important;line-height:1.8!important}
+.parts-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:14px!important;
+  align-items:stretch;
+}
+.part-card{
+  position:relative;
+  min-height:225px!important;
+  padding:17px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  overflow:hidden;
+  text-decoration:none!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.part-card:before{
+  content:"";
+  position:absolute;
+  width:150px;height:150px;
+  right:-65px;top:20px;
+  border-radius:50%;
+  background:radial-gradient(circle,#168fe52b,transparent 68%);
+  pointer-events:none;
+}
+.part-card:hover{transform:translateY(-4px)!important}
+.part-num{font-size:9px!important;letter-spacing:1.1px!important}
+.part-illustration{
+  min-height:112px;
+  display:grid;
+  place-items:center;
+  color:#52caff;
+  font-size:48px!important;
+  text-shadow:0 0 22px #18aaff55;
+}
+.part-illustration svg{width:96px!important;height:96px!important}
+.part-label{
+  font-size:12px!important;
+  padding-top:13px!important;
+  border-top:1px solid #48a9e52b!important;
+  gap:8px;
+}
+.part-label span{font-size:15px}
+.affiliate-note{
+  grid-column:2;
+  font-size:10px!important;
+  line-height:1.7!important;
+  color:#91a9c1!important;
+}
+@media(max-width:650px){
+  .parts-section{padding-top:72px!important;padding-bottom:70px!important}
+  .parts-copy{position:static}
+  .parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .part-card{min-height:190px!important;padding:13px!important}
+  .part-illustration{min-height:92px;font-size:40px!important}
+  .part-illustration svg{width:78px!important;height:78px!important}
+  .part-num{font-size:7px!important;letter-spacing:.7px!important}
+  .part-label{font-size:10px!important;line-height:1.35}
+  .affiliate-note{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){.part-card{transition:none!important}}
