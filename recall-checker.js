@@ -66,7 +66,7 @@
       const recallResponse = await fetch("https://api.nhtsa.gov/recalls/recallsByVehicle?" + params.toString(), { headers: { "Accept": "application/json" } });
       if (!recallResponse.ok) throw new Error("Your vehicle was identified, but NHTSA recall data could not be loaded right now. Try again later.");
       const recallData = await recallResponse.json();
-      const recalls = Array.isArray(recallData.Results) ? recallData.Results : [];
+      const recalls = Array.isArray(recallData.results) ? recallData.results : (Array.isArray(recallData.Results) ? recallData.Results : []);
 
       results.replaceChildren();
       const panel = makeNode("div", "recall-result-panel");
@@ -93,12 +93,12 @@
         if (recalls.length > 12) panel.append(makeNode("p", "recall-result-message", "Showing the first 12 of " + recalls.length + " records."));
       }
       panel.append(makeNode("p", "recall-result-message recall-vin-confirm", "These are model-level recall records, not confirmation that your individual vehicle has an unrepaired recall."));
-      addLink(panel, "https://www.nhtsa.gov/recalls", "Verify open recalls for this exact VIN on NHTSA ↗");
+      addLink(panel, "https://www.nhtsa.gov/recalls?vin=" + encodeURIComponent(vin), "Verify unrepaired recalls for this exact VIN on NHTSA ↗");
       results.append(panel);
     } catch (error) {
       showMessage("We couldn't complete the lookup", error && error.message ? error.message : "Something went wrong. Please try again.", "is-error");
       const panel = results.querySelector(".recall-result-panel");
-      if (panel) addLink(panel, "https://www.nhtsa.gov/recalls", "Open NHTSA's official VIN recall lookup ↗");
+      if (panel) addLink(panel, "https://www.nhtsa.gov/recalls?vin=" + encodeURIComponent(vin), "Open NHTSA's official VIN recall lookup ↗");
     } finally {
       submit.disabled = false;
       submit.innerHTML = 'Check recalls <span aria-hidden="true">→</span>';
