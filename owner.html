@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071321">
+<meta name="description" content="Manage your automotive business listing on MOTORIQ.">
+<title>Business Owner Portal | MOTORIQ</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="futuristic.css?v=6">
+<style>
+.owner-shell{max-width:940px;margin:0 auto;padding:64px 20px 100px;color:#edf7ff}
+.owner-kicker{color:#55caff;font-size:10px;font-weight:800;letter-spacing:2px}
+.owner-shell h1{font:800 clamp(32px,6vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-1.8px;margin:14px 0}
+.owner-lead{max-width:650px;color:#a8bfd2;line-height:1.7}
+.owner-card{margin-top:28px;padding:clamp(20px,4vw,34px);border:1px solid rgba(83,183,242,.22);border-radius:18px;background:linear-gradient(145deg,#0d2033,#081523);box-shadow:0 20px 55px rgba(0,0,0,.2)}
+.owner-card h2{font:750 21px Manrope,sans-serif;margin:0 0 9px}
+.owner-muted{color:#8fa9bf;font-size:13px;line-height:1.65}
+.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.owner-grid label,.owner-field{display:grid;gap:7px;color:#cfe0ed;font-size:12px;font-weight:700}
+.owner-grid input,.owner-grid select,.owner-grid textarea,.owner-auth-input{width:100%;min-height:44px;padding:11px 12px;border:1px solid rgba(107,166,207,.28);border-radius:8px;background:#061321;color:#f4f9ff;font:500 14px "DM Sans",sans-serif}
+.owner-grid textarea{min-height:105px;resize:vertical}
+.owner-span{grid-column:1/-1}
+.owner-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.owner-status{min-height:22px;margin:15px 0 0;color:#9fb6c9;font-size:12px;line-height:1.6}
+.owner-status.error{color:#ffb1a4}.owner-status.success{color:#8ee5b8}
+.owner-switch{border:0;background:none;color:#69d1ff;text-decoration:underline;text-underline-offset:3px;font:600 12px "DM Sans",sans-serif}
+.owner-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.owner-metric{padding:15px;border:1px solid rgba(107,166,207,.18);border-radius:10px;background:rgba(4,15,27,.55)}
+.owner-metric span{display:block;color:#7fa4bf;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.owner-metric strong{display:block;margin-top:7px;color:#eef8ff;font:700 14px Manrope,sans-serif}
+.owner-note{padding:14px;border-left:2px solid #46c5ff;background:rgba(42,151,210,.08);color:#9fb8cc;font-size:12px;line-height:1.65}
+@media(max-width:620px){.owner-grid{grid-template-columns:1fr}.owner-span{grid-column:auto}.owner-metrics{grid-template-columns:1fr}.owner-shell{padding-top:42px}}
+</style>
+</head>
+<body class="page-owner">
+<header class="site-header">
+<a class="brand" href="index.html"><span>Motor<span class="brand-accent">IQ</span></span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html">Home</a><a href="car-help.html">Car help</a><a href="mechanics.html">Mechanics</a><a href="parts.html">Parts &amp; gear</a><a href="directory.html">Directory</a><a href="advertise.html">Advertise</a><a href="owner.html" class="active" aria-current="page">Business login</a>
+</nav>
+</header>
+<main class="owner-shell">
+<div class="owner-kicker">MOTORIQ BUSINESS PORTAL</div>
+<h1>Your business.<br><span style="color:#55caff">Your MOTORIQ profile.</span></h1>
+<p class="owner-lead">Create an account to submit and manage your automotive business details. Every new listing is reviewed manually before it can appear in the public directory.</p>
+<section class="owner-card" id="owner-auth">
+<h2 id="owner-auth-title">Create your business account</h2>
+<p class="owner-muted">Use an email address you can access. Passwords are handled securely by Supabase Authentication.</p>
+<form id="owner-auth-form">
+<div class="owner-grid">
+<label class="owner-span">Email address<input class="owner-auth-input" id="owner-auth-email" type="email" autocomplete="email" required maxlength="254"></label>
+<label class="owner-span">Password<input class="owner-auth-input" id="owner-auth-password" type="password" autocomplete="new-password" minlength="8" required></label>
+</div>
+<div class="owner-actions"><button class="button button-lime" type="submit">Create account</button><button class="owner-switch" type="button" id="owner-mode-toggle">Already have an account? Sign in</button></div>
+</form>
+</section>
+<section class="owner-card" id="owner-dashboard" hidden>
+<div style="display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap"><div><h2>Business dashboard</h2><p class="owner-muted" id="owner-email"></p></div><button class="owner-switch" id="owner-signout" type="button">Sign out</button></div>
+<div class="owner-metrics"><div class="owner-metric"><span>Listing status</span><strong id="owner-approval">Not submitted</strong></div><div class="owner-metric"><span>Listing type</span><strong id="owner-tier">Basic listing</strong></div></div>
+<p class="owner-note">You can edit your business details here. Only MOTORIQ can approve a listing or assign a paid featured tier. Saving your profile does not publish it or charge you.</p>
+<form id="owner-profile-form">
+<div class="owner-grid">
+<label>Business name<input name="business_name" required maxlength="100"></label>
+<label>Business type<select name="category" required><option value="">Choose a category</option><option>Auto repair / mechanic</option><option>Car dealership</option><option>Auto detailing</option><option>Car wash</option><option>Window tint</option><option>Vehicle wraps</option><option>Tires / wheels</option><option>Auto body / collision</option><option>Performance / customization</option><option>Automotive brand / retailer</option><option>Other automotive business</option></select></label>
+<label>City<input name="city" required maxlength="80"></label>
+<label>State<input name="state" required maxlength="40" placeholder="e.g. Kentucky or KY"></label>
+<label>Business email<input name="email" type="email" required maxlength="254"></label>
+<label>Website<input name="website" type="url" maxlength="300" placeholder="https://"></label>
+<label>Phone<input name="phone" type="tel" maxlength="40"></label>
+<label class="owner-span">Services and description<textarea name="description" maxlength="1200" placeholder="Tell drivers what your business offers."></textarea></label>
+</div>
+<div class="owner-actions"><button class="button button-lime" type="submit">Save business profile</button></div>
+</form>
+</section>
+<p class="owner-status" id="owner-status" role="status" aria-live="polite"></p>
+</main>
+<script src="supabase-config.js?v=1"></script>
+<script type="module" src="owner-dashboard.js?v=1"></script>
+</body>
+</html>
