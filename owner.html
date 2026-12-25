@@ -125,7 +125,6 @@ window.motorIQResetPassword = async function(event) {
   if (!email) {
     status.textContent = "Enter your account email above first, then tap Forgot your password again.";
     status.className = "owner-status error";
-    if (emailInput) { emailInput.focus(); emailInput.scrollIntoView({behavior:"smooth",block:"center"}); }
     return;
   }
   const config = window.MOTORIQ_SUPABASE;
