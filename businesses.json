@@ -251,5 +251,27 @@
     "phone": "(931) 863-2888",
     "approved": true,
     "source": "Official website: https://independentautodieselrepair.com/"
+  },
+  {
+    "name": "Green Drop Garage",
+    "category": "Auto repair / mechanic",
+    "city": "Portland",
+    "state": "OR",
+    "description": "Family-owned full-service auto repair business serving the Portland and Vancouver area, with multiple shop locations.",
+    "website": "https://www.greendropgarage.com/",
+    "phone": "(503) 236-7767",
+    "approved": true,
+    "source": "Official business website: https://www.greendropgarage.com/"
+  },
+  {
+    "name": "Camarillo Independent Automotive Repair",
+    "category": "Auto repair / mechanic",
+    "city": "Camarillo",
+    "state": "CA",
+    "description": "Full-service auto repair shop serving the Camarillo area, specializing in maintenance and repairs for domestic and import vehicles.",
+    "website": "https://www.camarilloindy.com/",
+    "phone": "(805) 987-8180",
+    "approved": true,
+    "source": "Official business website: https://www.camarilloindy.com/"
   }
 ]
