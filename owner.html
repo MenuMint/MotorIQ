@@ -177,7 +177,7 @@ document.getElementById("owner-create-account")?.addEventListener("click", async
   if (!config) { feedback.textContent = "MOTORIQ account settings did not load. Refresh the page and try again."; feedback.className = "owner-status error"; return; }
   this.disabled = true; feedback.textContent = "Connecting to MOTORIQ account service…"; feedback.className = "owner-status";
   try {
-    const response = await fetch(config.url + "/auth/v1/signup", {method:"POST",headers:{"Content-Type":"application/json","apikey":config.publishableKey},body:JSON.stringify({email,password})});
+    const response = await fetch(config.url + "/auth/v1/signup?redirect_to=" + encodeURIComponent("https://menumint.github.io/MotorIQ/owner.html"), {method:"POST",headers:{"Content-Type":"application/json","apikey":config.publishableKey},body:JSON.stringify({email,password})});
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.msg || data.message || data.error_description || data.error || "Account creation failed (HTTP " + response.status + ").");
     feedback.textContent = data.session ? "Your account was created. You can now sign in." : "Your account was created. Check your email for a confirmation link, then return here to sign in.";
@@ -186,29 +186,6 @@ document.getElementById("owner-create-account")?.addEventListener("click", async
   finally { this.disabled = false; }
 });
 
-</script>
-
-document.getElementById("owner-auth-form")?.addEventListener("submit", async function(event) {
-  if (window.motorIQAuthReady) return;
-  event.preventDefault();
-  const feedback = document.getElementById("owner-auth-feedback");
-  const email = document.getElementById("owner-auth-email")?.value.trim();
-  const password = document.getElementById("owner-auth-password")?.value;
-  const button = this.querySelector('button[type="submit"]');
-  if (!email || !password) { feedback.textContent = "Enter your email and password to create your account."; feedback.className = "owner-status error"; return; }
-  if (password.length < 8) { feedback.textContent = "Your password must be at least 8 characters."; feedback.className = "owner-status error"; return; }
-  const config = window.MOTORIQ_SUPABASE;
-  if (!config) { feedback.textContent = "Account service configuration did not load. Refresh and try again."; feedback.className = "owner-status error"; return; }
-  button.disabled = true; feedback.textContent = "Creating your account…"; feedback.className = "owner-status";
-  try {
-    const response = await fetch(config.url + "/auth/v1/signup", {method:"POST",headers:{"Content-Type":"application/json","apikey":config.publishableKey},body:JSON.stringify({email,password})});
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.msg || data.message || data.error_description || "Sign-up failed (HTTP " + response.status + ").");
-    feedback.textContent = data.session ? "Account created. You can now sign in." : "Account created. Check your email for a confirmation link before signing in.";
-    feedback.className = "owner-status success";
-  } catch (error) { feedback.textContent = error.message || "Could not create account. Please try again."; feedback.className = "owner-status error"; }
-  finally { button.disabled = false; }
-});
-\n<script type="module" src="owner-dashboard.js?v=8"></script>
+<script type="module" src="owner-dashboard.js?v=9"></script>
 </body>
 </html>
