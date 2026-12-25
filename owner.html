@@ -10,9 +10,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
-<link rel="stylesheet" href="futuristic.css?v=8">
+<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="futuristic.css?v=9">
 <style>
+html,body.business-portal{margin:0!important;min-height:100%!important;overflow-x:hidden!important;background:#060b14!important;color:#edf7ff!important}
+body.business-portal{display:block!important;position:static!important;padding:0!important}
+body.business-portal header.site-header{display:none!important}
+body.business-portal main.owner-shell{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;margin:0 auto!important;padding:42px 20px 90px!important;width:100%!important;max-width:940px!important;min-height:100vh!important;box-sizing:border-box!important;z-index:1!important}
 .owner-shell{max-width:940px;margin:0 auto;padding:64px 20px 100px;color:#edf7ff}
 .owner-kicker{color:#55caff;font-size:10px;font-weight:800;letter-spacing:2px}
 .owner-shell h1{font:800 clamp(32px,6vw,52px)/1.08 Manrope,sans-serif;letter-spacing:-1.8px;margin:14px 0}
@@ -43,7 +47,7 @@
 </style>
 </head>
 <body class="business-portal">
-<header class="site-header">
+<header class="site-header" hidden>
 <a class="brand" href="index.html"><span>Motor<span class="brand-accent">IQ</span></span></a>
 <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
 <nav class="main-nav" aria-label="Main navigation">
@@ -98,7 +102,7 @@ ownerMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", 
   ownerMenuButton?.setAttribute("aria-expanded", "false");
 }));
 </script>
-<script src="supabase-config.js?v=1"></script>
-<script type="module" src="owner-dashboard.js?v=1"></script>
+<script src="supabase-config.js?v=2"></script>
+<script type="module" src="owner-dashboard.js?v=2"></script>
 </body>
 </html>
