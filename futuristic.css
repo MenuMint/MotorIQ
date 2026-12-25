@@ -369,3 +369,16 @@ body.page-directory .business-directory{margin-top:0}
 .site-header .main-nav a.active{position:relative!important;color:#fff!important}
 .site-header .main-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.35)}
 .site-header .main-nav a.active:hover{color:#fff!important}
+
+
+/* MOTORIQ featured listing preview — clearer business value and mobile scan */
+.featured-demo-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
+.featured-demo-facts>div{display:grid;gap:6px;padding:12px;border:1px solid rgba(120,174,210,.16);border-radius:9px;background:rgba(5,17,29,.62)}
+.demo-fact-label{color:#65cfff;font-size:.58rem;font-weight:900;letter-spacing:.12em}
+.featured-demo-facts strong{color:#dceaf5;font-size:.76rem;line-height:1.45;font-weight:600}
+.featured-preview-includes{margin-top:16px;padding:17px 19px;border:1px solid rgba(56,196,255,.15);border-radius:12px;background:rgba(4,14,25,.55)}
+.featured-preview-includes strong{display:block;color:#eaf6ff;font:700 .88rem Manrope,sans-serif}
+.featured-preview-includes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 0;padding:0;list-style:none}
+.featured-preview-includes li{position:relative;padding-left:17px;color:#a9bdcf;font-size:.75rem;line-height:1.55}
+.featured-preview-includes li:before{content:"✓";position:absolute;left:0;color:#58caff;font-weight:900}
+@media(max-width:700px){.featured-demo-facts{grid-template-columns:1fr}.featured-preview-includes{padding:15px}.featured-preview-includes ul{grid-template-columns:1fr;gap:8px}.featured-preview-includes li{font-size:.78rem}}
