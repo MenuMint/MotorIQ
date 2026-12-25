@@ -5,6 +5,7 @@ const $ = (selector) => document.querySelector(selector);
 const authPanel = $("#owner-auth");
 const dashboard = $("#owner-dashboard");
 const status = $("#owner-status");
+const authFeedback = $("#owner-auth-feedback");
 const authForm = $("#owner-auth-form");
 const profileForm = $("#owner-profile-form");
 let authMode = "signup";
@@ -12,6 +13,7 @@ let authMode = "signup";
 function message(text, kind = "") {
   status.textContent = text;
   status.className = "owner-status" + (kind ? " " + kind : "");
+  if (authFeedback) { authFeedback.textContent = text; authFeedback.className = "owner-status" + (kind ? " " + kind : ""); }
 }
 function showSignedOut() {
   authPanel.hidden = false;
@@ -43,6 +45,7 @@ async function loadProfile(user) {
   $("#owner-approval").textContent = data.approval_status === "approved" ? "Approved" : data.approval_status === "rejected" ? "Needs changes" : "Pending manual review";
   $("#owner-tier").textContent = data.featured_tier === "spotlight" ? "Business spotlight" : data.featured_tier === "featured" ? "Featured listing" : "Basic listing";
 }
+window.motorIQAuthReady = true;
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const email = $("#owner-auth-email").value.trim();
@@ -50,9 +53,15 @@ authForm.addEventListener("submit", async (event) => {
   const button = authForm.querySelector("button[type=submit]");
   button.disabled = true;
   message(authMode === "signup" ? "Creating your account…" : "Signing in…");
-  const result = authMode === "signup"
-    ? await supabase.auth.signUp({ email, password })
-    : await supabase.auth.signInWithPassword({ email, password });
+  let result;
+  try {
+    result = authMode === "signup"
+      ? await supabase.auth.signUp({ email, password })
+      : await supabase.auth.signInWithPassword({ email, password });
+  } catch (error) {
+    button.disabled = false;
+    return message(error?.message || "The account request failed. Check your connection and try again.", "error");
+  }
   button.disabled = false;
   if (result.error) return message(result.error.message, "error");
   if (authMode === "signup" && !result.data.session) {
