@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "name": "Henn Automotive",
+    "category": "Auto repair / mechanic",
+    "city": "Waxhaw",
+    "state": "NC",
+    "description": "Independent auto repair and maintenance shop serving Waxhaw and beyond since 1999.",
+    "website": "https://hennautomotive.com/",
+    "phone": "(704) 243-2540",
+    "approved": true,
+    "source": "Official business website: https://hennautomotive.com/"
+  },
+  {
+    "name": "Smyth Imports",
+    "category": "Auto repair / mechanic",
+    "city": "Cincinnati",
+    "state": "OH",
+    "description": "Specialized service, restoration, consultation, and transportation for Rolls-Royce, Bentley, and other European motorcars.",
+    "website": "https://smythimports.com/",
+    "phone": "513-793-0434",
+    "approved": true,
+    "source": "Official business website: https://smythimports.com/"
+  },
+  {
+    "name": "Erdle Automotive",
+    "category": "Auto repair / mechanic",
+    "city": "Laytonsville",
+    "state": "MD",
+    "description": "Family-owned repair shop offering general maintenance, vintage vehicle repair, restoration, and custom work.",
+    "website": "https://www.erdleautomotive.com/",
+    "phone": "301-840-1988",
+    "approved": true,
+    "source": "Official business website: https://www.erdleautomotive.com/"
+  },
+  {
+    "name": "Willy's Auto Custom and Fabrication",
+    "category": "Performance / customization",
+    "city": "Brooksville",
+    "state": "FL",
+    "description": "Automotive customization and custom fabrication business; also ships custom parts nationwide.",
+    "website": "https://www.willysautocustom.com/",
+    "phone": "727-207-4651",
+    "approved": true,
+    "source": "Official business website: https://www.willysautocustom.com/"
+  }
+]
