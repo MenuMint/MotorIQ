@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotorIQ | Understand Your Car</title>
+<meta name="description" content="Understand car problems, dashboard warning lights, repair costs and maintenance with MotorIQ.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080d16;color:#f5f8ff;font-family:Arial,sans-serif;line-height:1.6}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2b40}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#299aff}
+nav a{color:#bdc9da;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{text-align:center;padding:90px 20px 70px;background:radial-gradient(ellipse at 50% 0%,#14335c,#080d16 65%)}
+.tag{color:#46aaff;font-size:12px;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,7vw,70px);line-height:1.05;margin:22px 0}
+h1 span{color:#299aff}
+.hero p{color:#aab8ca;max-width:550px;margin:0 auto 28px}
+.search{display:flex;max-width:600px;margin:auto;background:#fff;border-radius:9px;padding:6px}
+.search input{flex:1;min-width:0;border:0;padding:14px;color:#111;font-size:15px;outline:0}
+.search button,.btn{background:#238cff;color:white;border:0;padding:14px 20px;border-radius:6px;font-weight:bold;cursor:pointer}
+#result{max-width:600px;margin:15px auto 0;text-align:left;color:#dceaff}
+section{padding:55px 7%}
+.section-title{font-size:28px;margin-bottom:10px}
+.sub{color:#8999ad;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:#101a29;border:1px solid #23344b;border-radius:12px;padding:23px;text-decoration:none;color:white;transition:.2s}
+.card:hover{border-color:#299aff;transform:translateY(-3px)}
+.card .emoji{font-size:27px}
+.card h3{margin:12px 0 5px}
+.card p{font-size:13px;color:#aab8ca}
+.blue{color:#43a8ff}
+.cta{background:linear-gradient(120deg,#102c4c,#101a29);border:1px solid #29486c;border-radius:15px;padding:35px;margin-top:25px}
+footer{padding:35px 7%;border-top:1px solid #1c2b40;color:#8392a5;font-size:12px}
+footer a{color:#7ebdff;margin-right:15px}
+@media(max-width:600px){nav a{margin-left:9px;font-size:11px}.hero{padding-top:65px}.search button{padding:12px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MOTOR<span>IQ</span></div>
+<nav>
+<a href="#tools">Tools</a>
+<a href="#guides">Guides</a>
+<a href="#products">Products</a>
+</nav>
+</header>
+
+<div class="hero">
+<div class="tag">AUTOMOTIVE KNOWLEDGE, SIMPLIFIED</div>
+<h1>UNDERSTAND<br>YOUR <span>CAR.</span></h1>
+<p>Find answers to car problems, understand warning lights and make smarter decisions about repairs.</p>
+<div class="search">
+<input id="problem" placeholder="Describe your car problem...">
+<button onclick="findProblem()">SEARCH</button>
+</div>
+<div id="result"></div>
+</div>
+
+<section id="tools">
+<h2 class="section-title">Explore MotorIQ</h2>
+<p class="sub">Everything you need to understand and maintain your vehicle.</p>
+<div class="grid">
+<a class="card" href="#guides"><div class="emoji">🚨</div><h3>Warning Lights</h3><p>Understand dashboard warning symbols and what they mean.</p></a>
+<a class="card" href="#guides"><div class="emoji">🔧</div><h3>Car Problems</h3><p>Explore common symptoms and possible causes.</p></a>
+<a class="card" href="#calculator"><div class="emoji">💰</div><h3>Repair Costs</h3><p>Estimate typical automotive repair expenses.</p></a>
+<a class="card" href="#guides"><div class="emoji">🖥️</div><h3>Engine Codes</h3><p>Learn what diagnostic trouble codes mean.</p></a>
+</div>
+</section>
+
+<section id="calculator">
+<h2 class="section-title">Repair Cost Calculator</h2>
+<p class="sub">Get a simple starting estimate for common repairs.</p>
+<div class="card">
+<label for="repair">Choose a repair:</label><br><br>
+<select id="repair" style="padding:13px;width:100%;border-radius:7px">
+<option value="150-400">Brake pads</option>
+<option value="100-300">Battery replacement</option>
+<option value="100-250">Oil change</option>
+<option value="150-500">Alternator</option>
+<option value="150-600">Starter</option>
+</select><br><br>
+<button class="btn" onclick="estimate()">Estimate cost</button>
+<p id="estimateResult" style="margin-top:15px"></p>
+</div>
+</section>
+
+<section id="guides">
+<h2 class="section-title">Popular Car Guides</h2>
+<p class="sub">Helpful information for everyday drivers.</p>
+<div class="grid">
+<div class="card"><div class="emoji">🔋</div><h3>Why won't my car start?</h3><p>Learn about common starting problems.</p></div>
+<div class="card"><div class="emoji">🛞</div><h3>When should tires be replaced?</h3><p>Learn about tire wear and safety.</p></div>
+<div class="card"><div class="emoji">🌡️</div><h3>Why is my engine overheating?</h3><p>Understand common cooling system issues.</p></div>
+</div>
+</section>
+
+<section id="products">
+<h2 class="section-title">Recommended Car Tools</h2>
+<p class="sub">Useful products for vehicle owners.</p>
+<div class="grid">
+<div class="card"><div class="emoji">📟</div><h3>OBD2 Scanner</h3><p>Read diagnostic codes from compatible vehicles.</p></div>
+<div class="card"><div class="emoji">🔌</div><h3>Battery Tester</h3><p>Check battery condition and voltage.</p></div>
+<div class="card"><div class="emoji">🧰</div><h3>Car Tool Kit</h3><p>Useful tools for basic vehicle maintenance.</p></div>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<h2>Keep Your Car Running Smarter.</h2>
+<p style="color:#aab8ca;margin:10px 0 20px">More helpful tools and vehicle guides are on the way.</p>
+<a class="btn" href="#tools" style="text-decoration:none">Explore MotorIQ</a>
+</div>
+</section>
+
+<footer>
+<strong style="color:white">MOTOR<span class="blue">IQ</span></strong>
+<p style="margin:12px 0">Independent automotive information. Estimates are illustrative, not repair quotes. Always consult a qualified mechanic for diagnosis and safety-critical repairs.</p>
+<a href="mailto:hello@motoriq.com">Contact</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Affiliate Disclosure</a>
+<p style="margin-top:15px">© 2026 MotorIQ</p>
+</footer>
+
+<script>
+function findProblem(){
+const q=document.getElementById('problem').value.trim();
+const r=document.getElementById('result');
+if(!q){r.textContent='Please describe your car problem first.';return;}
+r.innerHTML='<strong>Searching for: '+q.replace(/[&<>"']/g,'')+'</strong><br>Our detailed problem finder is coming soon. For now, consult a qualified mechanic for diagnosis, especially if a warning light is flashing or the car is unsafe to drive.';
+}
+function estimate(){
+const v=document.getElementById('repair').value;
+document.getElementById('estimateResult').textContent='Illustrative parts and labor range: $'+v+'. Actual costs vary by vehicle, location and repair shop.';
+}
+</script>
+</body>
+</html>
