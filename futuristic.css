@@ -288,7 +288,7 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .home-hub-card strong{font:750 1.3rem Manrope,sans-serif}
 .home-hub-card small{max-width:430px;color:#6c7a75;line-height:1.55;margin-top:7px;font-size:.9rem}
 .hub-arrow{position:absolute;right:24px;bottom:24px;color:#079dcf;font-size:1.25rem}
-body[class*="page-"] main>section{display:none}
+body[class*="page-"]:not(.page-owner) main>section{display:none}
 body.page-home main>section.hero,body.page-home main>section.home-hub{display:block}
 body.page-car-help main>section.quick-help{display:block}
 body.page-mechanics main>section.mechanics-section{display:block}
