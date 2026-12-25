@@ -158,3 +158,24 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .vehicle-form .button{margin-top:10px;padding:11px 14px;font-size:10px}
 .vehicle-form-note{margin:9px 0 0;color:#8fa9c2;font-size:9px;line-height:1.5}
 @media(max-width:650px){.vehicle-form{margin-top:22px}.vehicle-fields{grid-template-columns:.8fr 1fr 1fr;gap:5px}.vehicle-fields input{padding:10px 7px;font-size:10px}}
+
+
+/* MOTORIQ business submission form */
+.business-join{margin-top:42px;padding:30px;border:1px solid rgba(100,170,255,.28);border-radius:18px;background:linear-gradient(145deg,rgba(18,47,76,.8),rgba(7,19,33,.88))}
+.business-join h3{margin:12px 0;color:#f4fbff;font:700 clamp(22px,3vw,30px) "Manrope",sans-serif}
+.business-join>p{max-width:680px;color:#a9bfd4;font-size:12px;line-height:1.75}
+.business-submit-form{margin-top:22px}
+.business-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.business-submit-form label{display:flex;flex-direction:column;gap:7px;color:#cce8fb;font-size:10px;font-weight:600;letter-spacing:.2px}
+.business-submit-form input:not([type=checkbox]),.business-submit-form select,.business-submit-form textarea{width:100%;min-width:0;padding:12px 13px;border:1px solid #268ed055;border-radius:8px;background:#071321;color:#f4fbff;font:12px "DM Sans",sans-serif;outline:none}
+.business-submit-form input::placeholder,.business-submit-form textarea::placeholder{color:#7f9ab3}
+.business-submit-form select{color-scheme:dark}
+.business-submit-form input:focus,.business-submit-form select:focus,.business-submit-form textarea:focus{border-color:#35c5ff;box-shadow:0 0 0 2px #35c5ff22}
+.business-wide-label{margin-top:13px}
+.business-submit-form textarea{resize:vertical;line-height:1.6}
+.business-consent{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:9px!important;margin:16px 0;color:#9eb8ce!important;font-weight:400!important;line-height:1.5}
+.business-consent input{margin:2px 0 0;accent-color:#18baff;flex:0 0 auto}
+.business-submit-form .button{margin-top:5px}
+.business-honeypot{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;opacity:0!important}
+.business-submit-form .demo-note{max-width:720px;line-height:1.6}
+@media(max-width:650px){.business-join{padding:21px 16px}.business-form-grid{grid-template-columns:1fr}.business-submit-form .button{width:100%}}
