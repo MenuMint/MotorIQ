@@ -271,3 +271,33 @@ body{background:radial-gradient(ellipse at 80% 12%,#082c52 0,transparent 36%),#0
 .advertise-disclaimer{grid-column:1/-1;color:#8198aa;font-size:.72rem;line-height:1.55;margin:0}
 @media(max-width:760px){.advertise-section{padding:68px 18px}.advertise-plans{grid-template-columns:1fr}.advertise-plan{min-height:0;padding:22px}.advertise-contact{grid-template-columns:1fr;gap:24px;margin-top:32px;padding:22px}.advertise-form{grid-template-columns:1fr}.advertise-message,.advertise-form button,.advertise-disclaimer{grid-column:1}.advertise-form button{width:100%}}
 @media(prefers-reduced-motion:reduce){.advertise-pulse{box-shadow:none}}
+
+
+/* MOTORIQ multi-page navigation and home section cards */
+.home-hub{padding:82px 24px 96px;background:#f3f7f5;color:#14211f}
+.home-hub-heading{max-width:1180px;margin:0 auto 34px}
+.home-hub-heading h2{font:800 clamp(2.2rem,5vw,3.8rem)/1.05 Manrope,sans-serif;letter-spacing:-.055em;margin:18px 0 12px}
+.home-hub-heading h2 em{font-style:normal;color:#19a9d9}
+.home-hub-heading p{color:#65736f;margin:0}
+.home-hub-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-hub-card{position:relative;display:flex;flex-direction:column;min-height:210px;padding:26px;border:1px solid #dce6e2;border-radius:18px;background:#fff;color:#14211f;text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.home-hub-card:hover{transform:translateY(-3px);border-color:#8ad8eb;box-shadow:0 14px 35px rgba(20,50,55,.08)}
+.home-hub-card-wide{grid-column:1/-1;min-height:150px}
+.hub-number{font-size:.7rem;letter-spacing:.13em;color:#82928c;font-weight:800}
+.hub-icon{font-size:1.6rem;color:#079dcf;margin:14px 0 8px}
+.home-hub-card strong{font:750 1.3rem Manrope,sans-serif}
+.home-hub-card small{max-width:430px;color:#6c7a75;line-height:1.55;margin-top:7px;font-size:.9rem}
+.hub-arrow{position:absolute;right:24px;bottom:24px;color:#079dcf;font-size:1.25rem}
+body[class*="page-"] main>section{display:none}
+body.page-home main>section.hero,body.page-home main>section.home-hub{display:block}
+body.page-car-help main>section.quick-help{display:block}
+body.page-mechanics main>section.mechanics-section{display:block}
+body.page-parts main>section.parts-section{display:block}
+body.page-advertise main>section.advertise-section{display:block}
+body.page-directory main>section.mechanics-section{display:block}
+body.page-mechanics .mechanics-inner>.business-directory,body.page-mechanics .mechanics-inner>.business-join{display:none}
+body.page-directory .mechanics-inner>*{display:none}
+body.page-directory .mechanics-inner>.business-directory,body.page-directory .mechanics-inner>.business-join{display:block}
+body.page-directory .mechanics-section{padding-top:52px}
+body.page-directory .business-directory{margin-top:0}
+@media(max-width:700px){.home-hub{padding:58px 18px 68px}.home-hub-grid{grid-template-columns:1fr}.home-hub-card-wide{grid-column:auto}.home-hub-card{min-height:180px;padding:22px}}
