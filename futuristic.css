@@ -363,3 +363,9 @@ body.page-directory .business-directory{margin-top:0}
 .featured-demo-link:hover{text-decoration:underline}
 .featured-preview-note{margin:13px 0 0;color:#8198aa;font-size:.7rem;line-height:1.6}
 @media(max-width:700px){.featured-preview{margin-top:36px;padding:20px 15px}.featured-preview-heading{flex-direction:column;gap:14px}.featured-demo-card{grid-template-columns:1fr}.featured-demo-image{min-height:190px}.featured-demo-content{padding:21px}.preview-label{font-size:.57rem}}
+
+
+/* Active page indicator in the top navigation */
+.site-header .main-nav a.active{position:relative!important;color:#fff!important}
+.site-header .main-nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 9px rgba(255,255,255,.35)}
+.site-header .main-nav a.active:hover{color:#fff!important}
