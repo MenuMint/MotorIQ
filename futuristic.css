@@ -329,3 +329,14 @@ body.page-directory .business-directory{margin-top:0}
  .site-header>.button{font-size:0;width:38px;height:38px;justify-content:center;padding:0}
  .site-header>.button .sparkle{font-size:16px}
 }
+
+
+/* Partnership page: clear next steps and prominent inquiry action */
+.advertise-main-cta{display:inline-flex;margin-top:22px;text-decoration:none}
+.advertise-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 46px}
+.advertise-step{padding:22px;border:1px solid rgba(99,190,255,.2);border-radius:16px;background:rgba(10,25,43,.72)}
+.advertise-step>span{display:block;margin-bottom:18px;color:#58caff;font-size:.75rem;font-weight:800;letter-spacing:.14em}
+.advertise-step strong{display:block;color:#f3f8ff;font:750 1.05rem Manrope,sans-serif}
+.advertise-step p{margin:9px 0 0;color:#b7c8d8;line-height:1.6;font-size:.9rem}
+#partnership-form{scroll-margin-top:100px}
+@media(max-width:700px){.advertise-steps{grid-template-columns:1fr;gap:10px;margin:26px 0 34px}.advertise-step{padding:18px}.advertise-step>span{margin-bottom:10px}}
