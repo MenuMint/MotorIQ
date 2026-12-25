@@ -301,3 +301,31 @@ body.page-directory .mechanics-inner>.business-directory,body.page-directory .me
 body.page-directory .mechanics-section{padding-top:52px}
 body.page-directory .business-directory{margin-top:0}
 @media(max-width:700px){.home-hub{padding:58px 18px 68px}.home-hub-grid{grid-template-columns:1fr}.home-hub-card-wide{grid-column:auto}.home-hub-card{min-height:180px;padding:22px}}
+
+
+/* MOTORIQ clean, always-visible top navigation */
+.site-header{position:sticky;top:0;left:0;right:0;height:76px;padding:0 clamp(18px,4vw,64px);display:flex;align-items:center;gap:clamp(12px,2vw,28px);background:rgba(5,13,24,.97);border-bottom:1px solid rgba(91,180,226,.16);backdrop-filter:blur(16px);z-index:50}
+.site-header .brand{flex:0 0 auto;color:#f2f8ff}
+.site-header .brand-mark{color:#5acbff}
+.site-header .brand-accent{color:#5acbff}
+.site-header .main-nav{display:flex;flex:1 1 auto;justify-content:center;align-items:center;gap:clamp(12px,2.1vw,32px);margin:0;min-width:0;white-space:nowrap;color:#b9cad9;font-size:clamp(10px,.9vw,12px)}
+.site-header .main-nav a{position:relative;padding:10px 0;color:inherit;text-decoration:none;transition:color .2s ease}
+.site-header .main-nav a:hover,.site-header .main-nav a:focus-visible{color:#62d0ff}
+.site-header .main-nav a:focus-visible{outline:2px solid #62d0ff;outline-offset:5px;border-radius:3px}
+.site-header>.button{flex:0 0 auto;white-space:nowrap}
+.site-header .menu-toggle{display:none}
+@media(max-width:850px){
+ .site-header{height:auto;min-height:68px;padding:10px 16px 0;display:flex;flex-wrap:wrap;gap:8px 12px}
+ .site-header .brand{font-size:18px}
+ .site-header>.button{margin-left:auto;padding:9px 11px}
+ .site-header .menu-toggle{display:none}
+ .site-header .main-nav{order:3;flex:1 0 calc(100% + 32px);width:calc(100% + 32px);margin:0 -16px;padding:0 16px 10px;justify-content:flex-start;gap:22px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-top:1px solid rgba(91,180,226,.12)}
+ .site-header .main-nav::-webkit-scrollbar{display:none}
+ .site-header .main-nav a{flex:0 0 auto;padding:12px 0 10px;font-size:11px}
+}
+@media(max-width:390px){
+ .site-header{padding-left:12px;padding-right:12px}
+ .site-header .main-nav{flex-basis:calc(100% + 24px);width:calc(100% + 24px);margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px;gap:18px}
+ .site-header>.button{font-size:0;width:38px;height:38px;justify-content:center;padding:0}
+ .site-header>.button .sparkle{font-size:16px}
+}
