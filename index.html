@@ -127,8 +127,8 @@
             </div>
             <p>Find independent repair shops and specialists in your neighborhood. Real expertise, without the guesswork.</p>
           </div>
-          <form class="location-search" id="mechanic-search" >
-            <label class="location-field"><span class="pin-icon" aria-hidden="true">⌖</span><input id="location-input" type="text" placeholder="Enter city or ZIP code" aria-label="City or ZIP code"><span class="location-hint">US LOCATIONS</span></label>
+          <form class="location-search" id="mechanic-search" action="https://www.google.com/maps/search/" method="get" target="_blank">
+            <label class="location-field"><span class="pin-icon" aria-hidden="true">⌖</span><input id="location-input" name="query" type="text" placeholder="Enter city or ZIP code" aria-label="City or ZIP code" required><input type="hidden" name="api" value="1"><span class="location-hint">US LOCATIONS</span></label>
             <button class="button button-lime" type="submit">Find mechanics <span aria-hidden="true">→</span></button>
           </form>
           <div class="results-meta"><span id="results-message">A few places to start</span><a href="#mechanic-search" class="text-link">How we choose <span aria-hidden="true">↗</span></a></div>
@@ -218,6 +218,6 @@
       <p class="chat-disclaimer">MotorIQ offers general information, not a diagnosis. If your car feels unsafe, pull over and contact a professional.</p>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="nationwide-search.js?v=4"></script>
+    <script src="nationwide-search.js?v=5"></script>
   </body>
 </html>
