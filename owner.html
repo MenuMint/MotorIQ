@@ -115,6 +115,47 @@ ownerMenu?.querySelectorAll("a").forEach(link => link.addEventListener("click", 
 }));
 </script>
 <script src="supabase-config.js?v=2"></script>
-<script type="module" src="owner-dashboard.js?v=4"></script>
+<script>
+(() => {
+  const button = document.getElementById("owner-forgot-password");
+  const emailInput = document.getElementById("owner-auth-email");
+  const status = document.getElementById("owner-status");
+  if (!button || !emailInput || !status) return;
+  button.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    if (!email) {
+      status.textContent = "Enter your account email above first, then choose password recovery.";
+      status.className = "owner-status error";
+      emailInput.focus();
+      return;
+    }
+    const config = window.MOTORIQ_SUPABASE;
+    if (!config?.url || !config?.publishableKey) {
+      status.textContent = "Password recovery is unavailable because the account service did not load. Refresh and try again.";
+      status.className = "owner-status error";
+      return;
+    }
+    button.disabled = true;
+    status.textContent = "Requesting a password reset email…";
+    status.className = "owner-status";
+    try {
+      const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+      const client = createClient(config.url, config.publishableKey);
+      const { error } = await client.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) throw error;
+      status.textContent = "If an account exists for that email, a password reset link will be sent. Check your inbox and spam folder.";
+      status.className = "owner-status success";
+    } catch (error) {
+      status.textContent = error?.message || "The reset request could not be completed. Please try again.";
+      status.className = "owner-status error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+<script type="module" src="owner-dashboard.js?v=5"></script>
 </body>
 </html>
