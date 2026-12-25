@@ -89,6 +89,16 @@
           <h2>What’s going on<br>with your car?</h2>
           <p>Pick what you’re noticing. We’ll help you understand what might be happening and what to do next.</p>
           <a href="#assistant" class="text-link text-link-dark" data-open-assistant>Or just ask MotorIQ <span aria-hidden="true">→</span></a>
+          <form class="vehicle-form" id="vehicle-form">
+            <p class="vehicle-form-title">Start with your vehicle</p>
+            <div class="vehicle-fields">
+              <input id="vehicle-year" type="number" inputmode="numeric" min="1980" max="2027" placeholder="Year" aria-label="Vehicle year" required>
+              <input id="vehicle-make" type="text" placeholder="Make" aria-label="Vehicle make" required>
+              <input id="vehicle-model" type="text" placeholder="Model" aria-label="Vehicle model" required>
+            </div>
+            <button class="button button-lime" type="submit">Use my vehicle <span aria-hidden="true">→</span></button>
+            <p class="vehicle-form-note">Adds your vehicle details to your question. No account needed.</p>
+          </form>
         </div>
         <div class="issue-grid">
           <button class="issue-card" data-symptom="warning lights">
