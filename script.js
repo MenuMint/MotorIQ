@@ -32,7 +32,7 @@ function addMessage(text, sender) {
 function getAnswer(question) {
   const text = question.toLowerCase();
   if (/(find|mechanic|repair shop|near me|local shop)/.test(text)) {
-    return "Head to “Find a mechanic” and enter a city or ZIP code to explore our example listings. The directory is a demo right now, so contact details and availability should be confirmed before visiting.";
+    return "Head to “Find a mechanic” and enter a city or ZIP code to search for real repair shops nationwide using Google Maps. Check the listing details before visiting.";
   }
   if (/(check engine|warning light|dashboard light|engine light)/.test(text)) {
     return "A check-engine light can have many causes, from a loose gas cap to an engine or emissions issue. If it’s flashing, or the car is running rough, overheating, or losing power, stop somewhere safe and arrange professional help. Otherwise, a mechanic can read the diagnostic code and explain next steps.";
@@ -93,21 +93,17 @@ document.querySelectorAll("[data-symptom]").forEach((button) => {
 document.querySelector("#mechanic-search").addEventListener("submit", (event) => {
   event.preventDefault();
   const input = document.querySelector("#location-input");
-  const query = input.value.trim().toLowerCase();
-  const cards = [...document.querySelectorAll(".mechanic-card")];
-  const results = cards.filter((card) => !query || card.dataset.search.includes(query));
-  cards.forEach((card) => { card.hidden = !results.includes(card); });
-
+  const location = input.value.trim();
   const message = document.querySelector("#results-message");
-  if (!query) {
-    message.textContent = "A few places to start";
-  } else if (results.length) {
-    message.textContent = `${results.length} example ${results.length === 1 ? "listing" : "listings"} matching “${input.value.trim()}”`;
-  } else {
-    message.textContent = "No example listings match that location yet";
-    showToast("Try Oakland, Portland, or Austin in this demo.");
+  if (!location) {
+    message.textContent = "Enter any U.S. city, state, or ZIP code to search";
+    input.focus();
+    showToast("Add a city or ZIP code first.");
+    return;
   }
-  document.querySelector("#mechanic-results").scrollIntoView({ behavior: "smooth", block: "center" });
+  message.textContent = `Searching real repair shops near ${location}`;
+  const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("auto repair mechanic near " + location);
+  window.open(mapsUrl, "_blank", "noopener,noreferrer");
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
